@@ -82,6 +82,6 @@ float dreck=1.25-mi.g*1.18+(gB-.5)*.75+(gC-.5)*.45+(gA-.5)*.35;st=smoothstep(dre
 k*=.66+gB*.42+gC*.3;k=mix(k,vec3(dot(k,vec3(.33)))*vec3(1.12,1.,.8),gC*.6);k=mix(k,e*1.5,smoothstep(.12,-.05,st*nP.b-dreck)*.25+.1);vec3 c=mix(e,vec3(dot(e,vec3(.4,.4,.2)))*vec3(1.16,1.,.76),.35)*(.62+e2.r*2.1)*(.66+gB*.42+gC*.24)*mix(1.,.8,smoothstep(.2,.7,mi.g));c=mix(c,k,st);c=mix(c,g*(.7+e2.r*1.6),gr*(1.-st));c*=mix(1.,.62,nass);diffuseColor.rgb*=c;`)
         .replace('#include <normal_fragment_maps>', `vec3 mE=texture2D(normalMap,vNormalMapUv).xyz*2.-1.,mS=vec3(nP.rg*2.-1.,0.);mS.z=sqrt(max(.05,1.-dot(mS.xy,mS.xy)));vec3 mapN=mix(mE,mS,st);mapN.xy+=(texture2D(normalMap,vNormalMapUv*.11).xy-.5)*.55;mapN.xy*=1.-nass*.6;normal=normalize(tbn*mapN);`)
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(mix(roughness,.82,st),.4,nass*.85);'); }; return m; };
-  for (const k of ['schiefer', 'ziegel', 'stroh', 'bretter']) { S[k].side = 2; S[k].shadowSide = 1; } // Dachunterseiten schließen
+  for (const k of ['schiefer', 'ziegel']) { S[k].side = 2; S[k].shadowSide = 1; } // Dachunterseiten schließen
   return S;
 }
