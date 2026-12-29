@@ -24,6 +24,15 @@ function zellen(n, nx, ny, wirr) {
     h[y * n + x] = kl((b - a) * 3.4); id[y * n + x] = w; } }
   return { h, id };
 }
+// Feldsteine: gewichtetes Zellmuster, große und kleine Steine wild gemischt, runde Köpfe
+function feldsteine(n, m) {
+  const P = [], G = 16, F = Array.from({ length: G * G }, () => []); for (let k = 0; k < m * 30 && P.length < m; k++) { const x = rnd(), y = rnd(), r = (.42 + Math.pow(rnd(), 2.2) * .85) / Math.sqrt(m); let ok = 1; for (const q of P) { let dx = Math.abs(x - q[0]), dy = Math.abs(y - q[1]); if (dx > .5) dx = 1 - dx; if (dy > .5) dy = 1 - dy; if (Math.hypot(dx, dy) < (r + q[2]) * .8) { ok = 0; break; } } if (ok) P.push([x, y, r, rnd(), rnd() * 3.14, .72 + rnd() * .28, .55 + rnd() * .45]); }
+  P.forEach((p, i) => { const a = Math.floor(p[0] * G), b = Math.floor(p[1] * G); for (let j = -3; j <= 3; j++) for (let k = -3; k <= 3; k++) F[((b + j + G) % G) * G + (a + k + G) % G].push(i); });
+  const h = new Float32Array(n * n), id = new Float32Array(n * n);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const u = x / n, v = y / n; let a = 9, b = 9, w = null; for (const i of F[(v * G | 0) * G + (u * G | 0)]) { const p = P[i]; let dx = u - p[0], dy = v - p[1]; if (dx > .5) dx--; if (dx < -.5) dx++; if (dy > .5) dy--; if (dy < -.5) dy++; const c = Math.cos(p[4]), s = Math.sin(p[4]), d = Math.hypot(dx * c + dy * s, (dy * c - dx * s) / p[5]) / p[2]; if (d < a) { b = a; a = d; w = p; } else if (d < b) b = d; }
+    const f = kl((b - a) * 1.7) * kl((1.45 - a) * 1.6); h[y * n + x] = Math.sqrt(kl(f * (1.25 - a * .35))) * (w ? w[6] : 0); id[y * n + x] = w ? w[3] : 0; }
+  return { h, id };
+}
 export function stoffe(stufe) {
   const n = 512, t = (c, s = true) => tex(c, 1, 1, s), M = o => new T.MeshStandardMaterial({ vertexColors: true, ...o }), S = {};
   const grob = rausch(n, 3, 6), fein = rausch(n, 24, 4), fleck = rausch(n, 5, 4);
@@ -56,16 +65,23 @@ export function stoffe(stufe) {
   { const c = cv(256, 256, g => { g.fillStyle = '#dfe6dc'; g.fillRect(0, 0, 256, 256); for (let j = -1; j < 9; j++) for (let i = -1; i < 9; i++) { const x = i * 32 + (j % 2) * 16, y = j * 32, f = rnd(); g.fillStyle = f < .1 ? '#c9b46a' : f < .17 ? '#8fae9a' : `rgb(${206 + rnd() * 40 | 0},${214 + rnd() * 36 | 0},${204 + rnd() * 36 | 0})`; g.beginPath(); g.moveTo(x + 16, y - 16); g.lineTo(x + 32, y + 16); g.lineTo(x + 16, y + 48); g.lineTo(x, y + 16); g.fill(); g.strokeStyle = '#4b4f4d'; g.lineWidth = 2.5; g.stroke(); } }), tx = t(c); S.innenglas = M({ map: tx, emissive: '#ffffff', emissiveMap: tx, emissiveIntensity: .95, roughness: .4 }); }
   S.innen = M({ map: S.putz.map, normalMap: S.putz.normalMap, normalScale: V2(.4, .4), roughness: .95, side: 2, envMapIntensity: .75 }); S.gold = M({ color: '#d9a441', roughness: .32, metalness: .85 }); S.flamme = new T.MeshBasicMaterial({ color: new T.Color(3.2, 2.2, .9) });
   S.wasser = M({ color: '#4c6468', roughness: .05, metalness: .3, envMapIntensity: 1.5 });
-  S.loch = M({ color: '#0d0b09', roughness: 1 }); S.tuch = M({ color: '#ffffff', roughness: .95, side: 2, normalMap: S.putz.normalMap, normalScale: V2(.4, .4) }); S.eisen = M({ color: '#2b2a29', roughness: .55, metalness: .7 }); S.stroh1 = S.stroh;
+  S.loch = M({ color: '#0d0b09', roughness: 1 }); S.tuch = M({ color: '#ffffff', roughness: .95, side: 2, normalMap: S.putz.normalMap, normalScale: V2(.12, .12) }); S.eisen = M({ color: '#2b2a29', roughness: .55, metalness: .7 }); S.stroh1 = S.stroh;
   // Boden: drei Beläge, gemischt über eine Maske
-  const erdeH = grob.map((v, i) => v * .8 + fein[i] * .5), z = zellen(n, 11, 11, .55), h2 = z.h.map((v, i) => Math.sqrt(Math.min(1, v * 1.25)) + fein[i] * .12);
-  const erde = bild(n, i => { const v = .62 + grob[i] * .5 + (fein[i] - .5) * .45, s = fein[i] > .7 ? 1.18 : 1; return [134 * v * s, 111 * v * s, 82 * v * s]; }), stein = bild(n, i => { const v = (.62 + z.id[i] * .36 + (fein[i] - .5) * .35) * (.36 + .64 * Math.min(1, z.h[i] * 1.7)); return [148 * v, 142 * v, 126 * v]; });
+  const erdeH = grob.map((v, i) => v * .8 + fein[i] * .5), z = feldsteine(n, 250), h2 = z.h.map((v, i) => v + fein[i] * .1);
+  const erde = bild(n, i => { const v = .62 + grob[i] * .5 + (fein[i] - .5) * .45, s = 1 + kl((fein[i] - .66) * 4) * .1; return [130 * v * s, 109 * v * s, 82 * v * s]; }), FT = [[140, 135, 122], [128, 126, 117], [146, 138, 119], [133, 131, 114], [139, 127, 113], [118, 116, 111], [152, 146, 130]], stein = bild(n, i => { const w = z.id[i], f = FT[w * 6.99 | 0], v = (.66 + (w * 17.3 % 1) * .4 + (fein[i] - .5) * .5 + (grob[i] - .5) * .35) * (.42 + .58 * Math.min(1, z.h[i] * 1.5)); return [f[0] * v, f[1] * v, f[2] * v]; }), nstein = normal(h2, n, 5), lage = bild(n, i => [kl(.5 + (fleck[i] - .5) * 2.3) * 255, kl(.5 + (grob[i] - .5) * 2.6) * 255, kl(.5 + (fein[i] - .5) * 2) * 255]);
+  { const g = nstein.getContext('2d'), im = g.getImageData(0, 0, n, n); for (let i = 0; i < n * n; i++) im.data[i * 4 + 2] = kl(z.h[i]) * 255; g.putImageData(im, 0, 0); } // Steinhöhe im Blaukanal
   const gras = cv(n, n, g => { g.drawImage(bild(n, i => { const v = .55 + grob[i] * .5; return [78 * v, 88 * v, 42 * v]; }), 0, 0); for (let k = 0; k < 13000; k++) { const x = rnd() * n, y = rnd() * n, l = 4 + rnd() * 10, w = -1.57 + (rnd() - .5) * 2, v = .6 + rnd() * .7; g.strokeStyle = `rgb(${108 * v + rnd() * 24 | 0},${120 * v | 0},${54 * v | 0})`; g.lineWidth = .8 + rnd(); g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(w) * l, y + Math.sin(w) * l); g.stroke(); } });
-  S.bodenBau = maske => { const m = new T.MeshStandardMaterial({ roughness: .95, map: t(erde), normalMap: t(normal(erdeH, n, 4), false) }), u = { tS: { value: t(stein) }, tG: { value: t(gras) }, tM: { value: maske }, nS: { value: t(normal(h2, n, 2.6), false) } };
+  S.bodenBau = maske => { const m = new T.MeshStandardMaterial({ roughness: .95, map: t(erde), normalMap: t(normal(erdeH, n, 4), false) }), u = { tS: { value: t(stein) }, tG: { value: t(gras) }, tM: { value: maske }, nS: { value: t(nstein, false) }, tR: { value: t(lage, false) } };
     m.onBeforeCompile = s => { Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 uvM;varying vec2 vM;').replace('#include <uv_vertex>', '#include <uv_vertex>\nvM=uvM;');
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tS,tG,tM,nS;varying vec2 vM;vec3 mi;')
-        .replace('#include <map_fragment>', `mi=texture2D(tM,vM).rgb;vec3 e=texture2D(map,vMapUv).rgb,e2=texture2D(map,vMapUv*.13).rgb,k=texture2D(tS,vMapUv*2.).rgb,g=texture2D(tG,vMapUv*1.1).rgb;float gr=smoothstep(.35,.65,mi.b+(e2.r-.18)*1.6),st=smoothstep(.32,.68,mi.g+(e2.r-.18)*1.3);vec3 c=e*(.62+e2.r*2.1);c=mix(c,k*(.72+e2.r*1.5),st);c=mix(c,g*(.7+e2.r*1.6),gr*(1.-st));c*=mix(1.,.7,mi.r);diffuseColor.rgb*=c;`)
-        .replace('#include <normal_fragment_maps>', `vec3 mapN=mix(texture2D(normalMap,vNormalMapUv).xyz,texture2D(nS,vNormalMapUv*2.).xyz,smoothstep(.32,.68,mi.g))*2.-1.;normal=normalize(tbn*mapN);`)
-        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(roughness,.62,mi.r);'); }; return m; };
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tS,tG,tM,nS,tR;varying vec2 vM;vec3 mi,nP;float st,nass;')
+        .replace('#include <map_fragment>', `mi=texture2D(tM,vM).rgb;vec3 e=texture2D(map,vMapUv).rgb,e2=texture2D(map,vMapUv*.13).rgb,g=texture2D(tG,vMapUv*1.1).rgb;float gr=smoothstep(.35,.65,mi.b+(e2.r-.18)*1.6),gA=texture2D(tR,vMapUv*.071).r,gB=texture2D(tR,vMapUv.yx*.19+.37).g,gC=texture2D(tR,vMapUv*.43+.11).g;
+vec2 uA=vMapUv*1.12+(vec2(gB,gC)-.5)*.16,uB=mat2(.8,.6,-.6,.8)*vMapUv*1.62+.43+(vec2(gC,gB)-.5)*.12;
+vec3 nA=texture2D(nS,uA).rgb,nB=texture2D(nS,uB).rgb;float wB=smoothstep(.49,.53,gA+(gC-.5)*.35+(nB.b-nA.b)*.12);
+vec3 k=mix(texture2D(tS,uA).rgb,texture2D(tS,uB).rgb,wB);nP=mix(nA,vec3((mat2(.8,-.6,.6,.8)*(nB.rg-.5))+.5,nB.b),wB);
+float dreck=1.25-mi.g*1.18+(gB-.5)*.75+(gC-.5)*.45+(gA-.5)*.35;st=smoothstep(dreck-.1,dreck+.13,nP.b)*(1.-gr*step(mi.g,.3));nass=mi.r;
+k*=.66+gB*.42+gC*.3;k=mix(k,vec3(dot(k,vec3(.33)))*vec3(1.12,1.,.8),gC*.6);k=mix(k,e*1.5,smoothstep(.12,-.05,st*nP.b-dreck)*.25+.1);vec3 c=mix(e,vec3(dot(e,vec3(.4,.4,.2)))*vec3(1.16,1.,.76),.35)*(.62+e2.r*2.1)*(.66+gB*.42+gC*.24)*mix(1.,.8,smoothstep(.2,.7,mi.g));c=mix(c,k,st);c=mix(c,g*(.7+e2.r*1.6),gr*(1.-st));c*=mix(1.,.62,nass);diffuseColor.rgb*=c;`)
+        .replace('#include <normal_fragment_maps>', `vec3 mE=texture2D(normalMap,vNormalMapUv).xyz*2.-1.,mS=vec3(nP.rg*2.-1.,0.);mS.z=sqrt(max(.05,1.-dot(mS.xy,mS.xy)));vec3 mapN=mix(mE,mS,st);mapN.xy+=(texture2D(normalMap,vNormalMapUv*.11).xy-.5)*.55;mapN.xy*=1.-nass*.6;normal=normalize(tbn*mapN);`)
+        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(mix(roughness,.82,st),.4,nass*.85);'); }; return m; };
+  for (const k of ['schiefer', 'ziegel', 'stroh', 'bretter']) { S[k].side = 2; S[k].shadowSide = 1; } // Dachunterseiten schließen
   return S;
 }
