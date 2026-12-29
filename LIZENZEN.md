@@ -143,3 +143,7 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+## Stimmen
+
+Erzeugt mit Piper (https://github.com/rhasspy/piper). Stimmen: nl nathalie (CC0), nl rdh (CC0 1.0), de kerstin (CC0), de thorsten (CC0), nl mls_5809 und mls_7432 (Datensatz Multilingual LibriSpeech, https://www.openslr.org/94/, CC BY 4.0, bearbeitet: Tonhöhe, Tempo, Klang, Mischung).
