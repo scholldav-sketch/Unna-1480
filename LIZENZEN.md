@@ -180,3 +180,9 @@ Einzelgeräusche von Freesound, Ausschnitte aus ESC-50 (https://github.com/karol
 ## Oberflächen
 
 - Cobblestone Color von Rob Tuytel, Poly Haven, https://polyhaven.com/a/cobblestone_color, CC0 1.0 (verkleinert, Steinhöhe neu berechnet)
+- fine_grained_wood, Poly Haven, https://polyhaven.com/a/fine_grained_wood, CC0 1.0 (verkleinert, umgefärbt, neu zusammengesetzt)
+- plastered_wall, Poly Haven, https://polyhaven.com/a/plastered_wall, CC0 1.0 (verkleinert, umgefärbt, neu zusammengesetzt)
+- raw_plank_wall, Poly Haven, https://polyhaven.com/a/raw_plank_wall, CC0 1.0 (verkleinert, umgefärbt, neu zusammengesetzt)
+- rustic_stone_wall, Poly Haven, https://polyhaven.com/a/rustic_stone_wall, CC0 1.0 (verkleinert, umgefärbt, neu zusammengesetzt)
+- roof_09, Poly Haven, https://polyhaven.com/a/roof_09, CC0 1.0 (verkleinert, umgefärbt, neu zusammengesetzt)
+- roof_tiles_14, Poly Haven, https://polyhaven.com/a/roof_tiles_14, CC0 1.0 (verkleinert, umgefärbt, neu zusammengesetzt)

@@ -50,6 +50,14 @@ function quadersteine(n, grob, fein) {
   for (let Y = 0; Y < n; Y++) for (let X = 0; X < n; X++) { const o = Y * n + X, yy = ((Y + (grob[o] - .5) * 11 + (fein[o] - .5) * 5) % n + n) % n, r = R.find(q => yy < q[0] + q[1]) || R[R.length - 1], xx = ((X + r[3] + (grob[(o + 5555) % N] - .5) * 12 + (fein[(o + 313) % N] - .5) * 5) % n + n) % n, s = r[2].find(q => xx < q[0] + q[1]) || r[2][r[2].length - 1], a = Math.min(xx - s[0], s[0] + s[1] - xx), b = Math.min(yy - r[0], r[0] + r[1] - yy), e = Math.min(a, b), rund = Math.hypot(Math.max(0, 9 - a), Math.max(0, 9 - b)), d = kl((9 - rund) / 6.5 - .12); f[o] = d; h[o] = d * (s[4] + ((xx - s[0]) / s[1] - .5) * s[5] + ((yy - r[0]) / r[1] - .5) * s[6]); id[o] = s[2]; ton[o] = s[3]; }
   return { h, id, ton, f };
 }
+// Fotografierte Oberflächen von Poly Haven: [Wiederholung je Bauteilmaß, Reliefstärke]. Fehlt ein Bild, bleibt die gerechnete Fassung
+const FOTO = { eiche: [1.9, 1.3], putz: [1.3, 1], bretter: [1, 1], ziegel: [.73, 1.2], ziegel2: [.58, 1.2], bruch: [1.3, 1.25] };
+export async function fotoStoffe(S, stufe) {
+  const lade = (n, srgb) => new T.TextureLoader().loadAsync('assets/' + n + '.jpg').then(t => { const gr = srgb ? stufe ? 2048 : 512 : stufe > 1 ? 1024 : 512, i = t.image; if (i.width > gr) t.image = cv(gr, gr, g => g.drawImage(i, 0, 0, gr, gr)); // kleinere Bilder sparen Grafikspeicher
+    t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = T.SRGBColorSpace; return t; });
+  await Promise.all(Object.entries(FOTO).map(async ([k, [r, tief]]) => { try { const [a, n] = await Promise.all([lade(k, 1), lade(k + '_n')]), m = S[k], alt = [m.map, m.normalMap]; a.repeat.set(r, r); n.repeat.set(r, r); m.map = a; m.normalMap = n; m.normalScale = V2(tief, tief); if (k === 'bruch' || k === 'bretter') alt.forEach(t => t.dispose()); } catch { /* gerechnete Fassung bleibt */ } }));
+  S.innen.map = S.putz.map; S.innen.normalMap = S.putz.normalMap;
+}
 export function stoffe(stufe) {
   const n = 512, t = (c, s = true) => tex(c, 1, 1, s), M = o => new T.MeshStandardMaterial({ vertexColors: true, ...o }), S = {};
   const grob = rausch(n, 3, 6), fein = rausch(n, 24, 4), fleck = rausch(n, 5, 4);
@@ -102,6 +110,7 @@ vec3 k=mix(texture2D(tS,uA).rgb,texture2D(tS,uB).rgb,wB);nP=mix(nA,vec3((mat2(.8
 ${foto?`k*=vec3(.6,.57,.51)*(.6+gB*.52+gC*.28);k=mix(k,e*1.3,smoothstep(.2,-.05,st*nP.b-dreck)*.45+gA*gC*.25);`:`k*=(.66+gB*.42+gC*.3)*(.66+.42*texture2D(tR,vMapUv*4.7).b+.26*texture2D(tR,vMapUv.yx*9.1).g);k=mix(k,vec3(dot(k,vec3(.33)))*vec3(1.12,1.,.8),gC*.6);k=mix(k,e*1.5,smoothstep(.12,-.05,st*nP.b-dreck)*.25+.1);`}vec3 c=mix(e,vec3(dot(e,vec3(.4,.4,.2)))*vec3(1.16,1.,.76),.35)*(.62+e2.r*2.1)*(.66+gB*.42+gC*.24)*mix(1.,.8,smoothstep(.2,.7,mi.g));c=mix(c,k,st);c=mix(c,g*(.7+e2.r*1.6),gr*(1.-st));c*=mix(1.,.62,nass);diffuseColor.rgb*=c;`)
         .replace('#include <normal_fragment_maps>', `vec3 mE=texture2D(normalMap,vNormalMapUv).xyz*2.-1.,mS=vec3(nP.rg*2.-1.,0.);mS.z=sqrt(max(.05,1.-dot(mS.xy,mS.xy)));vec3 mapN=mix(mE,mS,st);mapN.xy+=(texture2D(normalMap,vNormalMapUv*.11).xy-.5)*.55;mapN.xy*=1.-nass*.6;normal=normalize(tbn*mapN);`)
         .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(mix(roughness,.82,st),.4,nass*.85);'); }; m.customProgramCacheKey = () => 'boden' + !!foto; return m; };
-  for (const k of ['schiefer', 'ziegel']) { S[k].side = 2; S[k].shadowSide = 1; } // Dachunterseiten schließen
+  S.ziegel2 = S.ziegel.clone();
+  for (const k of ['schiefer', 'ziegel', 'ziegel2']) { S[k].side = 2; S[k].shadowSide = 1; } // Dachunterseiten schließen
   return S;
 }

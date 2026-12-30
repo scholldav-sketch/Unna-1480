@@ -11,7 +11,7 @@ export function zuend(x, z) { const dx = x - HERD[0], dz = HERD[1] - z, r = Math
 const RAUSCH = `float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}`;
 // Stoffe, die verrußen, durchbrennen und einstürzen. feuer = (Zeit, Art, Bodenhöhe); Art 1 brennt durch und stürzt ein, 2 Trümmer, 3 Stein, nur Ruß
 // Durchbrennzeit je Stoff: Dachhaut und Fenster zuerst, dann der Lehm der Gefache, zuletzt das Eichengerüst
-const DURCH = { ziegel: [16, 62], schiefer: [16, 60], stroh: [4, 34], bretter: [22, 68], glas: [8, 22], klar: [8, 22], loch: [30, 60], lack: [18, 44], putz: [36, 84], tuch: [6, 26], eiche: [66, 104] };
+const DURCH = { ziegel: [16, 62], ziegel2: [16, 62], schiefer: [16, 60], stroh: [4, 34], bretter: [22, 68], glas: [8, 22], klar: [8, 22], loch: [30, 60], lack: [18, 44], putz: [36, 84], tuch: [6, 26], eiche: [66, 104] };
 export function feuerStoff(m, name) { const n = m.clone(), [d0, d1] = DURCH[name] || [60, 100], z = v => v.toFixed(1), holz = name === 'eiche' || name === 'bretter' ? '1.' : '0.', fen = ['loch', 'glas', 'klar'].includes(name) ? '1.' : '0.'; n.side = T.DoubleSide; n.onBeforeCompile = s => { Object.assign(s.uniforms, U);
   s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 feuer;uniform float uT;varying vec4 vF;varying vec3 vW;').replace('#include <begin_vertex>', `#include <begin_vertex>
   { float fa=feuer.x>.5?uT-feuer.x:-1.,fk=feuer.y,fc=0.;vW=position;float r=fract(sin(dot(floor(position.xz*.3),vec2(12.9898,78.233)))*43758.5453);
