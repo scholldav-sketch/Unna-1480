@@ -31,6 +31,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gelb);outline-o
 #kar.fu{display:flex;flex-direction:column;height:min(720px,100%);overflow:hidden;padding:14px}#fK{display:flex;justify-content:space-between;align-items:center;gap:12px}#fK h2{margin:0}#fL{flex:1;min-height:0;overflow:auto;margin:10px 0;touch-action:pan-y;overscroll-behavior:contain}#fL .fr{margin:14px 0 8px auto;width:fit-content;max-width:85%;background:var(--pet);color:#fff;border-radius:8px;padding:8px 12px}#fL .an2{border-bottom:1px solid var(--lin);padding-bottom:6px;-webkit-user-select:text;user-select:text}#fL small{display:block;font-size:14px;color:#55605c}#fL small.v{color:#7a4b00}#fL ul{margin:6px 0;padding-left:20px}#fL li i{color:#9c2a18;font-style:normal;font-size:14px}#fL .reihe button{flex:0 1 auto;text-align:left;font-weight:500}#fF{display:flex;gap:8px}#fE{flex:1;min-width:0;font:17px Barlow,Arial,sans-serif;padding:10px 12px;border:1px solid #8a918c;border-radius:6px;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text}
 #hin:empty,#spr:empty,#akt:empty{display:none}
 #fT{margin-top:8px;text-align:left}#hud.tour #ort{display:none}#tour{position:absolute;left:max(12px,env(safe-area-inset-left));top:12px;width:min(340px,calc(100% - 84px));max-height:52%;overflow:auto;background:var(--pap);border-radius:8px;padding:10px 14px;box-shadow:0 6px 22px #0005;touch-action:pan-y}#tour b{display:block;font:600 21px/1.2 Barlow,Arial}#tour small{font-size:14px;font-weight:600;color:#6b4a00}#tour p{margin:6px 0;font-size:16px;line-height:1.4}#tour em{display:block;font-style:normal;font-size:13px;color:#55605c}#tour .reihe{margin:8px 0 0}#tour .reihe button{padding:8px 10px}@media(pointer:coarse) and (orientation:portrait){#tour{top:max(28px,env(safe-area-inset-top))}}
+#neu{position:fixed;z-index:9;left:50%;top:max(28px,env(safe-area-inset-top));transform:translateX(-50%);width:min(340px,calc(100% - 24px));background:var(--pap);border-radius:8px;padding:12px 14px 0;box-shadow:0 6px 26px #0008}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three/three.module.min.js","three/addons/":"./lib/three/addons/"}}</script>
 </head><body>
@@ -45,8 +46,18 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gelb);outline-o
 <div id="start"><h1>Unna damals</h1><p>Lauf durch die ganze Stadt innerhalb der Mauer und wähle deine Zeit. Straßen und Hausgrundrisse folgen der Katasterkarte von 1828.</p>
  <div id="ladeB"><div id="lade"><i></i></div><span id="lT">Stadt wird gebaut</span></div>
  <div id="sB" hidden><button class="g" data-j="1480" id="los"><b>Um 1480</b><span>Hansestadt mit hohem Kirchturm</span></button><button class="g" data-j="1723" id="los2"><b>1723</b><span>Kurz vor dem großen Brand</span></button><button class="g" data-j="brand" id="los3"><b>Brandabend 1723</b><span>Der Stadtbrand, Minute für Minute</span></button></div>
- <small>Rekonstruktion: Die Häuser selbst sind nach westfälischem Fachwerk ergänzt, nur wenige einzeln belegt. <a href="quellen.html">Quellen und Lizenzen</a> · <span id="ver">Version 1.10.0</span></small></div>
-<div id="blk"></div><div id="dlg" hidden><div id="kar" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+ <small>Rekonstruktion: Die Häuser selbst sind nach westfälischem Fachwerk ergänzt, nur wenige einzeln belegt. <a href="quellen.html">Quellen und Lizenzen</a> · <span id="ver">Version 1.10.1</span><span id="akt2"></span></small></div>
+<div id="neu" role="status" hidden><b>Neue Version ist da</b><div class="reihe"><button class="g" id="neuJ">Jetzt laden</button><button class="l" id="neuS">Später</button></div></div><div id="blk"></div><div id="dlg" hidden><div id="kar" role="dialog" aria-modal="true" tabindex="-1"></div></div>
 <script type="module" src="js/spiel.js"></script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+<script>
+// Updates: beim Öffnen, bei der Rückkehr in die App und alle zehn Minuten nachsehen. Vor dem Spiel wird sofort gewechselt, mittendrin gefragt
+if ("serviceWorker" in navigator) { const $ = i => document.getElementById(i), S = navigator.serviceWorker, hatte = !!S.controller; let reg = null, zuletzt = 0, neu = 0; const sag = t => { $("akt2").textContent = t ? " · " + t : ""; };
+  const beob = w => { if (!w || !hatte) return; sag("Update wird geladen"); w.addEventListener("statechange", () => { if (w.state === "redundant" && !neu) { sag(""); setTimeout(() => pruefe(1), 45000); } }); };
+  const pruefe = sofort => { if (!reg || !navigator.onLine || !sofort && Date.now() - zuletzt < 20000) return; zuletzt = Date.now(); reg.update().then(() => { if (!reg.installing && !reg.waiting && !neu) sag("aktuell"); }).catch(() => sag("")); };
+  const wechsel = () => { if (window.UNNA_NEU) window.UNNA_NEU(); location.reload(); };
+  S.addEventListener("controllerchange", () => { if (!hatte || neu) return; neu = 1; if ($("hud").hidden) return wechsel(); $("neu").hidden = false; });
+  $("neuJ").onclick = wechsel; $("neuS").onclick = () => { $("neu").hidden = true; };
+  S.register("sw.js", { updateViaCache: "none" }).then(r => { reg = r; r.addEventListener("updatefound", () => beob(r.installing)); beob(r.installing); pruefe(1); }).catch(() => { });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) return; if (neu && !$("neu").hidden) return; pruefe(); }); addEventListener("online", () => pruefe()); setInterval(() => pruefe(), 600000); }
+</script>
 </body></html>
