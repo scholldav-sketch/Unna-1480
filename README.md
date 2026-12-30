@@ -1,6 +1,6 @@
 # Unna damals
 
-Version 1.9.1 · [Spiel öffnen](https://scholldav-sketch.github.io/Unna-1480/)
+Version 1.10.0 · [Spiel öffnen](https://scholldav-sketch.github.io/Unna-1480/)
 
 Virtueller 3D-Stadtrundgang durch Unna innerhalb der Stadtmauer, direkt im Browser:
 
@@ -10,6 +10,7 @@ Virtueller 3D-Stadtrundgang durch Unna innerhalb der Stadtmauer, direkt im Brows
 
 ## Bedienung
 
+- Rundgang: im Stadtführer starten, acht Stationen für 1480 und 1723.
 - Stadtführer: Sprechblase antippen (Taste F) und eine Frage stellen. Er arbeitet ohne Internet und antwortet nur aus den hinterlegten Quellen.
 
 | | Handy | Computer |
