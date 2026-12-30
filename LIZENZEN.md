@@ -146,4 +146,4 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ## Stimmen
 
-Erzeugt mit Piper (https://github.com/rhasspy/piper). Stimmen: nl nathalie (CC0), nl rdh (CC0 1.0), de kerstin (CC0), de thorsten (CC0), nl mls_5809 und mls_7432 (Datensatz Multilingual LibriSpeech, https://www.openslr.org/94/, CC BY 4.0, bearbeitet: Tonhöhe, Tempo, Klang, Mischung).
+Erzeugt mit Piper (https://github.com/rhasspy/piper). Stimmen: de thorsten (CC0), de kerstin (CC0), de karlsson, de ramona und de eva_k (trainiert mit dem M-AILABS Speech Dataset, https://github.com/i-celeste-aurora/m-ailabs-dataset, nach gemeinfreien Aufnahmen von LibriVox). Bearbeitet: Tonhöhe, Tempo, Klang, Mischung.
