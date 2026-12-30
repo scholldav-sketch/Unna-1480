@@ -146,33 +146,33 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 ## Geräusche
 
-Alle verwendeten Aufnahmen stehen unter CC0 1.0. Bearbeitet: Schnitt, Tonhöhe, Lautstärke, Mischung.
+Alle Aufnahmen sind bearbeitet: Schnitt, Tonhöhe, Lautstärke, Hall, Mischung.
 
 Stimmengewirr: Dateien Babble aus MS-SNSD (https://github.com/microsoft/MS-SNSD), laut Projekt CC0-Aufnahmen von Freesound.
 
-Einzelgeräusche von Freesound, Ausschnitte aus ESC-50 (https://github.com/karolpiczak/ESC-50), Lizenz je Datei CC0:
+Aus dem Spiel 0 A.D. (https://github.com/0ad/0ad), Urheber: Wildfire Games (http://www.wildfiregames.com/), Lizenz CC BY-SA 3.0 (http://creativecommons.org/licenses/by-sa/3.0/): einige Hühner, Pferdeschnauben, Hufe, Holz- und Metallschläge, Hiebe, Säge, Schritte und Vögel. Diese Aufnahmen stecken in der Datei assets/ton/geraeusche.mp3. Die ganze Datei steht deshalb ebenfalls unter CC BY-SA 3.0.
 
-- Bassdrum_Shell_Ticks.aif von RutgerMuller, https://freesound.org/people/RutgerMuller/sounds/103995/
-- Wood_Knocks_2.aif von RutgerMuller, https://freesound.org/people/RutgerMuller/sounds/103999/
-- door hinge squeak creak o,c.aiff von kyles, https://freesound.org/people/kyles/sounds/51805/
-- Blaffende hond2.wav von zeshoog, https://freesound.org/people/zeshoog/sounds/59513/
-- Large wood door Knocking von aroth4, https://freesound.org/people/aroth4/sounds/133889/
-- A pig grunting, grumbling and falling asleep (France, Limousin) von felix.blume, https://freesound.org/people/felix.blume/sounds/158746/
-- Sheep Herd von swiftoid, https://freesound.org/people/swiftoid/sounds/182508/
-- Birds-Crow & Song Birds.wav von Bansemer, https://freesound.org/people/Bansemer/sounds/117293/
-- Male Laughter.wav von Eneasz, https://freesound.org/people/Eneasz/sounds/119459/
-- rooster cock-a-doodle-doo von videog, https://freesound.org/people/videog/sounds/149189/
-- Cow mooing in south of France (Limousin) von felix.blume, https://freesound.org/people/felix.blume/sounds/163727/
-- Chickens in the hen house, in a farm in the south of Patagonia von felix.blume, https://freesound.org/people/felix.blume/sounds/187549/
-- Pig_Grunts_Snorts_Breathing_Hackney_City_Farm.wav von tompallant, https://freesound.org/people/tompallant/sounds/257858/
-- Fotsteg p\xe5 grus.wav von Ryding, https://freesound.org/people/Ryding/sounds/94344/
-- Wood saw.wav von Ohrwurm, https://freesound.org/people/Ohrwurm/sounds/96606/
-- CrDr_002.wav von tec studios, https://freesound.org/people/tec%20studios/sounds/107117/
-- rooster.wav von bob58, https://freesound.org/people/bob58/sounds/164859/
-- Laugh.wav von JulieBaka, https://freesound.org/people/JulieBaka/sounds/181599/
-- Chickens & Hens von musicradiocreative, https://freesound.org/people/musicradiocreative/sounds/197103/
-- A dog barking (close recording) von felix.blume, https://freesound.org/people/felix.blume/sounds/199261/
-- DogBARKING.wav von ahill86, https://freesound.org/people/ahill86/sounds/207124/
-- Cock-a-doodle-doo von cocoricosound, https://freesound.org/people/cocoricosound/sounds/208021/
-- Polish hen cackling.wav von eksaa, https://freesound.org/people/eksaa/sounds/232495/
-- Sheep_in_field.aiff von zwier, https://freesound.org/people/zwier/sounds/200329/
+Einzelgeräusche von Freesound, Ausschnitte aus ESC-50 (https://github.com/karolpiczak/ESC-50), Lizenz je Datei:
+
+- door hinge squeak creak o,c.aiff von kyles, https://freesound.org/people/kyles/sounds/51805/, CC0 1.0
+- Blaffende hond2.wav von zeshoog, https://freesound.org/people/zeshoog/sounds/59513/, CC0 1.0
+- girl-laugh.wav von choplin, https://freesound.org/people/choplin/sounds/109759/, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)
+- Door Open and Close - Close Mic.wav von E-Audio, https://freesound.org/people/E-Audio/sounds/118624/, CC0 1.0
+- A pig grunting, grumbling and falling asleep (France, Limousin) von felix.blume, https://freesound.org/people/felix.blume/sounds/158746/, CC0 1.0
+- Sheep Herd von swiftoid, https://freesound.org/people/swiftoid/sounds/182508/, CC0 1.0
+- Birds-Crow & Song Birds.wav von Bansemer, https://freesound.org/people/Bansemer/sounds/117293/, CC0 1.0
+- Male Laughter.wav von Eneasz, https://freesound.org/people/Eneasz/sounds/119459/, CC0 1.0
+- rooster cock-a-doodle-doo von videog, https://freesound.org/people/videog/sounds/149189/, CC0 1.0
+- Cow mooing in south of France (Limousin) von felix.blume, https://freesound.org/people/felix.blume/sounds/163727/, CC0 1.0
+- Chickens in the hen house, in a farm in the south of Patagonia von felix.blume, https://freesound.org/people/felix.blume/sounds/187549/, CC0 1.0
+- Pig_Grunts_Snorts_Breathing_Hackney_City_Farm.wav von tompallant, https://freesound.org/people/tompallant/sounds/257858/, CC0 1.0
+- Young girl laughing uncontrollably.mp3 von caculo, https://freesound.org/people/caculo/sounds/164243/, CC0 1.0
+- Laugh.wav von JulieBaka, https://freesound.org/people/JulieBaka/sounds/181599/, CC0 1.0
+- Chickens & Hens von musicradiocreative, https://freesound.org/people/musicradiocreative/sounds/197103/, CC0 1.0
+- A dog barking (close recording) von felix.blume, https://freesound.org/people/felix.blume/sounds/199261/, CC0 1.0
+- DogBARKING.wav von ahill86, https://freesound.org/people/ahill86/sounds/207124/, CC0 1.0
+- Cock-a-doodle-doo von cocoricosound, https://freesound.org/people/cocoricosound/sounds/208021/, CC0 1.0
+- Polish hen cackling.wav von eksaa, https://freesound.org/people/eksaa/sounds/232495/, CC0 1.0
+- Sheep_in_field.aiff von zwier, https://freesound.org/people/zwier/sounds/200329/, CC0 1.0
+- Church Clock Strikes 12.wav von JarredGibb, https://freesound.org/people/JarredGibb/sounds/219044/, CC0 1.0
+- Child Laughing (wav file) von OBXJohn, https://freesound.org/people/OBXJohn/sounds/242932/, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)

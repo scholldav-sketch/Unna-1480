@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Kleidung einstellen: Unna damals</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="fonts/barlow.css">
+<style>
+:root{color-scheme:light;--pet:#0c4650;--gelb:#f0b800;--ink:#16211f;--pap:#fbfaf5;--lin:#d5d6cd;--grau:#e6e7df}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--pap);color:var(--ink);font:17px/1.4 Barlow,Arial,sans-serif}
+body{display:grid;grid-template:minmax(0,46fr) minmax(0,54fr)/minmax(0,1fr)}
+#bild{position:relative;background:linear-gradient(#aebfc8,#d9d6c8);touch-action:none;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+button,a.kn{font:600 16px/1.2 Barlow,Arial,sans-serif;min-height:44px;padding:10px 14px;border:0;border-radius:6px;background:var(--grau);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--pet);outline-offset:2px}
+button.an{background:var(--pet);color:#fff}
+#zur{position:absolute;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));background:var(--pap)}
+#neb{position:absolute;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:grid;gap:8px}
+#neb button{background:var(--pap)}#neb button.an{background:var(--pet)}
+#lad{position:absolute;inset:auto 0 14px;text-align:center;font-weight:600}
+#reg{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px max(16px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+#wer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+h1{font:700 24px/1.15 "Barlow Condensed",Barlow,Arial,sans-serif;margin:0 0 10px}
+h2{font:600 19px/1.25 Barlow,Arial,sans-serif;margin:22px 0 4px}
+.f{padding:8px 0 4px;border-bottom:1px solid var(--lin)}
+.f label{display:flex;justify-content:space-between;gap:12px}.f output{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.f input{width:100%;height:40px;margin:0;accent-color:var(--pet);display:block}
+.r{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 10px}.r button{flex:1 1 150px}
+p{margin:8px 0;max-width:60ch}small{font-size:15px;color:#48534f}
+@media(min-width:760px){body{grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(340px,420px)}}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three/three.module.min.js","three/addons/":"./lib/three/addons/"}}</script>
+</head><body>
+<div id="bild"><canvas id="c" aria-label="Vorschau der Figur, zum Drehen ziehen"></canvas><a class="kn" id="zur" href="index.html">Zum Spiel</a><div id="neb"><button id="and">Andere Figur</button><button id="geh" aria-pressed="false">Gehen</button></div><div id="lad" role="status">Figur wird geladen …</div></div>
+<div id="reg"><h1>Kleidung einstellen</h1><div id="wer"></div><div id="fel"></div>
+<div class="r"><button id="null">Diese Gruppe zurücksetzen</button><button id="kop">Werte kopieren</button></div><p id="mel" role="status"></p>
+<p><small>Die Werte gelten für alle Personen der Gruppe und werden in diesem Browser gespeichert. Größe, Gesicht und Farben bleiben bei jeder Person verschieden. Kinder tragen die Maße der Erwachsenen verkleinert.</small></p></div>
+<script type="module" src="js/kleidung.js"></script>
+</body></html>
