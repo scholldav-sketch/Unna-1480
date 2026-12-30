@@ -176,3 +176,7 @@ Einzelgeräusche von Freesound, Ausschnitte aus ESC-50 (https://github.com/karol
 - Sheep_in_field.aiff von zwier, https://freesound.org/people/zwier/sounds/200329/, CC0 1.0
 - Church Clock Strikes 12.wav von JarredGibb, https://freesound.org/people/JarredGibb/sounds/219044/, CC0 1.0
 - Child Laughing (wav file) von OBXJohn, https://freesound.org/people/OBXJohn/sounds/242932/, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)
+
+## Oberflächen
+
+- Cobblestone Color von Rob Tuytel, Poly Haven, https://polyhaven.com/a/cobblestone_color, CC0 1.0 (verkleinert, Steinhöhe neu berechnet)
