@@ -33,6 +33,23 @@ function feldsteine(n, m) {
     const f = kl((b - a) * 1.7) * kl((1.45 - a) * 1.6); h[y * n + x] = Math.sqrt(kl(f * (1.25 - a * .35))) * (w ? w[6] : 0); id[y * n + x] = w ? w[3] : 0; }
   return { h, id };
 }
+// Bruchsteinmauer: gewichtetes Zellmuster aus flachen, eckigen Steinen. h = Höhe, id/ton = Zufallswerte je Stein, f = Abstand zur Fuge
+function bruchsteine(n, m, grob, fein) {
+  const P = [], G = 14, F = Array.from({ length: G * G }, () => []); for (let k = 0; k < m * 60 && P.length < m; k++) { const gr = Math.pow(rnd(), 2.6), r = (.45 + gr * 1.05) / Math.sqrt(m), x = rnd(), y = rnd(); let ok = 1; for (const q of P) { let dx = Math.abs(x - q[0]), dy = Math.abs(y - q[1]); if (dx > .5) dx = 1 - dx; if (dy > .5) dy = 1 - dy; if (Math.hypot(dx * .72, dy * 1.35) < (r + q[2]) * .74) { ok = 0; break; } } if (ok) P.push([x, y, r, rnd(), (rnd() - .5) * .42, .5 + rnd() * .5, rnd(), (rnd() - .5) * 1.5, (rnd() - .5) * 1.5]); }
+  P.forEach((p, i) => { const a = Math.floor(p[0] * G), b = Math.floor(p[1] * G); for (let j = -3; j <= 3; j++) for (let k = -4; k <= 4; k++) F[((b + j + G) % G) * G + (a + k + G) % G].push(i); });
+  const N = n * n, h = new Float32Array(N), id = new Float32Array(N), ton = new Float32Array(N), f = new Float32Array(N);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const o = y * n + x, u = x / n + (grob[o] - .5) * .05 + (fein[o] - .5) * .012, v = y / n + (grob[(o + 7777) % N] - .5) * .05 + (fein[(o + 991) % N] - .5) * .012; let a = 9, b = 9, w = null, ax = 0, ay = 0; const gu = ((u % 1 + 1) % 1), gv = ((v % 1 + 1) % 1); for (const i of F[(gv * G | 0) * G + (gu * G | 0)]) { const p = P[i]; let dx = gu - p[0], dy = gv - p[1]; if (dx > .5) dx--; if (dx < -.5) dx++; if (dy > .5) dy--; if (dy < -.5) dy++; const c = Math.cos(p[4]), s = Math.sin(p[4]), X = (dx * c + dy * s) * .7 / p[2], Y = (dy * c - dx * s) * 1.38 / p[2], d = Math.pow(Math.abs(X) ** 2.8 + Math.abs(Y) ** 2.8, 1 / 2.8); if (d < a) { b = a; a = d; w = p; ax = X; ay = Y; } else if (d < b) b = d; }
+    f[o] = kl((b - a) * 3.2) * kl((1.5 - a) * 2.2); h[o] = w ? Math.min(1, f[o] * 1.6) * (w[5] + (ax * w[7] + ay * w[8]) * .16) : 0; id[o] = w ? w[3] : 0; ton[o] = w ? w[6] : 0; }
+  return { h, id, ton, f };
+}
+// Lagen aus ungleichen Quadern
+function quadersteine(n, grob, fein) {
+  const R = []; let y = 0; while (y < n - 26) { const q = Math.min(n - y, 30 + rnd() * rnd() * 62 + rnd() * 16 | 0); R.push([y, n - y - q < 26 ? n - y : q]); y += R[R.length - 1][1]; }
+  for (const r of R) { const S = []; let x = 0; const x0 = rnd() * n | 0; while (x < n) { let w = r[1] * (.75 + rnd() * 1.9) | 0; if (n - x - w < r[1] * .7) w = n - x; S.push([x, w, rnd(), rnd(), .62 + rnd() * .38, (rnd() - .5) * .5, (rnd() - .5) * .5]); x += w; } r.push(S, x0); }
+  const N = n * n, h = new Float32Array(N), id = new Float32Array(N), ton = new Float32Array(N), f = new Float32Array(N);
+  for (let Y = 0; Y < n; Y++) for (let X = 0; X < n; X++) { const o = Y * n + X, yy = ((Y + (grob[o] - .5) * 11 + (fein[o] - .5) * 5) % n + n) % n, r = R.find(q => yy < q[0] + q[1]) || R[R.length - 1], xx = ((X + r[3] + (grob[(o + 5555) % N] - .5) * 12 + (fein[(o + 313) % N] - .5) * 5) % n + n) % n, s = r[2].find(q => xx < q[0] + q[1]) || r[2][r[2].length - 1], a = Math.min(xx - s[0], s[0] + s[1] - xx), b = Math.min(yy - r[0], r[0] + r[1] - yy), e = Math.min(a, b), rund = Math.hypot(Math.max(0, 9 - a), Math.max(0, 9 - b)), d = kl((9 - rund) / 6.5 - .12); f[o] = d; h[o] = d * (s[4] + ((xx - s[0]) / s[1] - .5) * s[5] + ((yy - r[0]) / r[1] - .5) * s[6]); id[o] = s[2]; ton[o] = s[3]; }
+  return { h, id, ton, f };
+}
 export function stoffe(stufe) {
   const n = 512, t = (c, s = true) => tex(c, 1, 1, s), M = o => new T.MeshStandardMaterial({ vertexColors: true, ...o }), S = {};
   const grob = rausch(n, 3, 6), fein = rausch(n, 24, 4), fleck = rausch(n, 5, 4);
@@ -51,10 +68,12 @@ export function stoffe(stufe) {
     mat('stroh', c, h, 3.4, { roughness: 1 }); }
   // Hohlziegel: 8 Spalten, 6 Reihen
   { const h = new Float32Array(n * n), f = new Float32Array(64).map(rnd), R = n / 6; const c = bild(n, (i, x, y) => { const sp = x / 64 | 0, u = x % 64 / 64, re = y / R | 0, v = y % R / R, w = Math.abs(Math.sin(u * Math.PI)); h[i] = w * .75 + v * .35; const q = (.62 + f[sp + re * 8] * .42 + (grob[i] - .5) * .55) * (.42 + .58 * Math.pow(w, .6)) * (v < .06 ? .45 : 1), mo = kl((fleck[i] - .57) * 4.5) * .6; return [168 * q * (1 - mo * .45), 88 * q * (1 + mo * .12), 62 * q * (1 - mo * .1)]; }); mat('ziegel', c, h, 5, { roughness: .86 }); }
-  // Bruchstein aus der Gegend: grünlich graue und gelbliche Sand- und Mergelsteine
-  { const z = zellen(n, 6, 11, .5), h = z.h.map((v, i) => Math.min(1, v * 1.7) + grob[i] * .35); mat('bruch', bild(n, i => { const w = z.id[i], v = (.66 + w * .34 + (fein[i] - .5) * .4 + (grob[i] - .5) * .3) * (.48 + .52 * Math.min(1, z.h[i] * 2)); return w > .6 ? [158 * v, 150 * v, 124 * v] : [142 * v, 146 * v, 126 * v]; }), h, 3.2); }
-  // Quader der Kirche
-  { const h = new Float32Array(n * n), f = new Float32Array(200).map(rnd); mat('quader', bild(n, (i, x, y) => { const r = y / 64 | 0, xo = (x + (r % 2) * 64 + (r % 3) * 17) % n, s = xo / 128 | 0, u = xo % 128, v = y % 64, k = Math.min(u, 127 - u, v, 63 - v); h[i] = Math.min(1, k / 3) + grob[i] * .3; const q = (.82 + f[r * 5 + s] * .16 + (grob[i] - .5) * .42 + (fein[i] - .5) * .18) * (.68 + .32 * Math.min(1, k / 3)); return [166 * q, 164 * q, 142 * q]; }), h, 2.4); }
+  // Farbe je Stein: grünlich, grau, gelblich, wenige rostig oder dunkel; Fugen aus hellem, schmutzigem Kalkmörtel, Flechten und Regenfahnen
+  const ST = [[141, 146, 126], [147, 149, 134], [152, 149, 131], [158, 151, 126], [138, 140, 128], [150, 143, 123], [145, 133, 112], [127, 128, 119]], fels = (z, i, fein2) => { const w = z.id[i], c = ST[Math.min(7, Math.pow(w, 1.25) * 8 | 0)], v = (.76 + z.ton[i] * .3 + (fein[i] - .5) * .42 + (grob[i] - .5) * .34) * (.84 + .16 * z.f[i]), m = kl(1 - z.f[i] * 2.4), mo = .82 + (fein[i] - .5) * .5 + (grob[i] - .5) * .3, fl = kl((fleck[i] - .6) * 5) * kl((fein[i] - .42) * 4) * .5, k = fein2 ? 1.06 : 1; return [((c[0] * v) * (1 - m) + 142 * mo * m) * (1 - fl * .22) * k, ((c[1] * v) * (1 - m) + 136 * mo * m) * (1 - fl * .02) * k, ((c[2] * v) * (1 - m) + 118 * mo * m) * (1 - fl * .38) * k]; };
+  // Bruchstein aus der Gegend: grünlich graue und gelbliche Sand- und Mergelsteine, große und kleine wild gemischt, meist flach gelagert
+  { const z = bruchsteine(n, 210, grob, fein), h = z.h.map((v, i) => v + grob[i] * .22 + fein[i] * .1); mat('bruch', bild(n, i => fels(z, i)), h, 4.2); }
+  // Quader: Lagen und Steine verschieden hoch und breit, Kanten bestoßen, dazwischen ausgeflickte Stellen
+  { const z = quadersteine(n, grob, fein), h = z.h.map((v, i) => v + grob[i] * .2 + fein[i] * .1); mat('quader', bild(n, i => { const c = fels(z, i, 1); return c; }), h, 3.4); }
   // Schiefer
   { const h = new Float32Array(n * n), f = new Float32Array(256).map(rnd); mat('schiefer', bild(n, (i, x, y) => { const r = y / 32 | 0, xo = (x + (r % 2) * 16) % n, s = xo / 32 | 0, v = y % 32 / 32, u = xo % 32; h[i] = v + (u < 2 ? -.4 : 0); const q = (.66 + f[r * 16 + s] * .4 + (fein[i] - .5) * .3) * (v < .08 || u < 1 ? .5 : 1); return [92 * q, 98 * q, 106 * q]; }), h, 1.8, { roughness: .62 }); }
   // Flechtzaun

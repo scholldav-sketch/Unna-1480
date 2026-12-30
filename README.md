@@ -1,6 +1,6 @@
 # Unna damals
 
-Version 1.7.2 · [Spiel öffnen](https://scholldav-sketch.github.io/Unna-1480/)
+Version 1.8.0 · [Spiel öffnen](https://scholldav-sketch.github.io/Unna-1480/)
 
 Virtueller 3D-Stadtrundgang durch Unna innerhalb der Stadtmauer, direkt im Browser:
 
@@ -9,6 +9,8 @@ Virtueller 3D-Stadtrundgang durch Unna innerhalb der Stadtmauer, direkt im Brows
 - **Brandabend:** der Stadtbrand vom 27. Februar 1723, Minute für Minute
 
 ## Bedienung
+
+- Stadtführer: Sprechblase antippen (Taste F) und eine Frage stellen. Er arbeitet ohne Internet und antwortet nur aus den hinterlegten Quellen.
 
 | | Handy | Computer |
 |---|---|---|
