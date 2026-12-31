@@ -9,6 +9,7 @@ const mitte = (b, n, x, y, z, s, [rx, ry, rz]) => { const g = (MO[n] ||= modell(
 const stell = (b, n, x, y, z, s, ry = 0, rx = 0, rz = 0) => b.geo('waren', (MO[n] ||= modell(n)).clone().scale(...[].concat(s, s, s).slice(0, 3)), x, y, z, rx, ry, rz, 0);
 // Krüge: 0 Kanne mit Tülle, 1 Topf mit zwei Henkeln, 2 bauchiger Krug, 3 grün glasiertes Museumsstück
 export function krug(b, z, x, y, zz, k, s = 1) { b.farbe(['#ffffff', '#fff0dc', '#e8e4dc'][z() * 3 | 0]); stell(b, ['krugA', 'krugB', 'krugC', 'krugH'][k], x, y, zz, s * (.9 + z() * .16), z() * 6); }
+export function fleischstueck(b, n, x, y, z, ry = 0, s = 1) { if (daF) b.geo('fleisch', (MO[n] ||= modell(n)).clone().scale(s, s, s), x, y, z, 0, ry, 0, 0); }
 export function sackM(b, z) { if (!da) return 0; b.farbe(['#ffffff', '#f2e6d2', '#e6dac6'][z() * 3 | 0]); stell(b, 'sack', 0, 0, 0, [1, .92 + z() * .14, 1], 0, .02, .02); return 1; }
 // Das Modell liegt umgekippt (Öffnung nach -x); hier aufgestellt
 const offen = (b, x, zz, r) => { b.farbe('#ffffff'); stell(b, 'sackO', x - .2 * Math.cos(r), .225, zz + .2 * Math.sin(r), 1, r, 0, -PI / 2); };

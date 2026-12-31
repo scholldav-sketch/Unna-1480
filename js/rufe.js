@@ -30,7 +30,7 @@ export function rufAnlage(U) { const { ac, raus, kam, liste, zeit, abend, drin, 
   else if (ac) Q.push({ n: 'hund', o: [[34, -34], [-20, 30], [40, 40], [30, 110]], t: 3, von: 7, bis: 18, laut: .6, nah: 9, r: 90, ab: 24 }, { n: 'kuh', o: [[-40, 40], [50, 20], [20, 130]], t: 10, von: 16, bis: 34, laut: .6, nah: 9, r: 90, ab: 60 });
   return { tick(dt) { const laut = ac && ac.state === 'running', p = kam.position, innen = drin(), still = abend && vorbei(); if (laut) hoerer(); if (mg) { const d = abend ? Math.hypot(p.x - 2, p.z - 20) : Math.hypot(p.x + 2, p.z - 3); mg.gain.setTargetAtTime(still ? 0 : innen ? .07 : (abend ? 1.7 * Math.min(1, Math.max(0, (U.zeitB() - 95) / 110)) : 3.8) / (1 + (d / 17) ** 2), ac.currentTime, .3); }
       for (let i = reden.length; i--;) { const r = reden[i]; if ((r.t -= dt) > 0) continue; reden.splice(i, 1); const l = r.l; if (l.redet) { l.redet = 0; if (l.akt === 'talk' && !l.o.redet) spiel(l, 'idle'); } r.fertig?.(); }
-      if (innen || still) return; naechst -= dt;
+      if (innen && p.x < 1100 || still) return; naechst -= dt;
       if (laut) for (const q of Q) if (!(abend && U.zeitB() < q.ab) && (q.t -= dt) < 0) { q.t = zuf(q.von, q.bis); const l = q.l || q.M && eins(q.M), o = l ? [l.G.position.x, l.G.position.z, l.G.position.y + 1] : eins(q.o); if (Math.hypot(o[0] - p.x, o[1] - p.z) < q.r) handgriff(ac, raus, q.n, o[0], o[2] || p.y, o[1], q.laut, q.nah, q.bis2 && [o[0] + zuf(-18, 18), o[1] + zuf(-18, 18)]); }
       // Rufe: Text, wenn man nahe ist und hinsieht
       let best = null, bd = abend ? 14 : 8.5; for (const l of liste) { if (!l.G.visible) continue; const r = l.o.rufe; if (r) { l.rT -= dt; const d = abst(l); if (d < bd && l.rT < 0 && naechst < 0 && !reden.length && vorn(l)) { best = l; bd = d; } }
