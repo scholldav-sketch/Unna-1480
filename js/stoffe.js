@@ -95,6 +95,7 @@ export function stoffe(stufe) {
   S.wasser = M({ color: '#4c6468', roughness: .05, metalness: .3, envMapIntensity: 1.5 });
   { const n = 256, h = new Float32Array(n * n), ad = (x, y) => { const u = Math.abs(x / n - .5) * 2, v = y / n, q = Math.abs(((v * 5.5 + u * 1.5) % 1) - .5) * 2; return Math.max(Math.exp(-u * 26), Math.pow(q, 9) * (1 - u * .8)); }; S.blatt = M({ map: t(bild(n, (i, x, y) => { const a = ad(x, y), g = .8 + .2 * grob[i % grob.length]; h[i] = a; return [170 * g + a * 85, 182 * g + a * 70, 148 * g + a * 95]; })), roughness: .62, side: 2 });
     S.kruste = M({ map: t(bild(n, (i, x, y) => { const g = grob[i % grob.length], f = grob[(i * 7 + 331) % grob.length], m = f > .74 ? (f - .74) * 2.6 : 0, v = .72 + g * .42; return [230 * v + m * 60, 214 * v + m * 80, 190 * v + m * 100]; })), roughness: .85 }); }
+  { const n = 256; S.kaese = M({ map: t(bild(n, (i, x, y) => { const g = grob[y * 2 * 512 + x * 2], f = fein[y * 2 * 512 + x * 2], q = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453, k = (q - Math.floor(q)) > .9965 ? .42 : 1, v = (.74 + g * .3 + (f - .5) * .22) * k; return [250 * v, 246 * v, 236 * v]; })), roughness: .72 }); }
   S.waren = M({ roughness: .78 });
   S.loch = M({ color: '#0d0b09', roughness: 1 }); S.tuch = M({ color: '#ffffff', roughness: .95, side: 2, normalMap: S.putz.normalMap, normalScale: V2(.12, .12) }); S.eisen = M({ color: '#2b2a29', roughness: .55, metalness: .7 }); S.stroh1 = S.stroh;
   // Boden: drei Beläge, gemischt über eine Maske
