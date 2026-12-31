@@ -57,6 +57,7 @@ export async function fotoStoffe(S, stufe) {
     t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = T.SRGBColorSpace; return t; });
   await Promise.all(Object.entries(FOTO).map(async ([k, [r, tief]]) => { try { const [a, n] = await Promise.all([lade(k, 1), lade(k + '_n')]), m = S[k], alt = [m.map, m.normalMap]; a.repeat.set(r, r); n.repeat.set(r, r); m.map = a; m.normalMap = n; m.normalScale = V2(tief, tief); if (k === 'bruch' || k === 'bretter') alt.forEach(t => t.dispose()); } catch { /* gerechnete Fassung bleibt */ } }));
   try { const [a, n] = await Promise.all([lade('waren', 1), lade('waren_n')]); S.waren.map = a; S.waren.normalMap = n; S.waren.da = 1; } catch { /* dann bleiben die gerechneten Waren */ }
+  try { const [a, n] = await Promise.all([lade('fleisch', 1), lade('fleisch_n')]); S.fleisch.map = a; S.fleisch.normalMap = n; S.fleisch.da = 1; } catch { /* dann bleibt das gerechnete Fleisch */ }
   S.innen.map = S.putz.map; S.innen.normalMap = S.putz.normalMap;
 }
 export function stoffe(stufe) {
@@ -110,7 +111,10 @@ export function stoffe(stufe) {
     mat('gewebe', bild(n, i => { const v = c[i] * 262; return [v, v * .985, v * .96]; }), h, 1.6, { roughness: .97, side: 2 });
     // Sonne scheint durch das Tuch: die Unterseite der Plane leuchtet matt
     S.plane = S.gewebe.clone(); S.plane.onBeforeCompile = q => { q.fragmentShader = q.fragmentShader.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\nif(!gl_FrontFacing)reflectedLight.indirectDiffuse+=diffuseColor.rgb*vec3(.62,.55,.42);'); }; S.plane.customProgramCacheKey = () => 'plane'; }
-  S.waren = M({ roughness: .78 });
+  // Gewalktes Wolltuch: Fäden kaum zu sehen, feiner Flaum, weicher Schimmer am Rand
+  { const n = 512, h = new Float32Array(n * n), c = cv(n, n, g => { g.drawImage(bild(n, (i, x, y) => { const k = Math.sin((x + y) / n * Math.PI * 2 * 58) * .5 + .5, v = .87 + (fein[i % fein.length] - .5) * .16 + (grob[i % grob.length] - .5) * .1 + k * .035; return [255 * v, 253 * v, 249 * v]; }), 0, 0); for (let i = 0; i < 15000; i++) { const x = rnd() * n, y = rnd() * n, a = rnd() * 6.3, l = 3 + rnd() * 9, v = rnd() < .5 ? 255 : 150; g.strokeStyle = `rgba(${v},${v},${v},${.1 + rnd() * .16})`; g.lineWidth = .7; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a) * l * .6 + 2, y + Math.sin(a) * l * .6, x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); } }), d = c.getContext('2d').getImageData(0, 0, n, n).data; for (let i = 0; i < h.length; i++) h[i] = d[i * 4] / 255;
+    S.woll = new T.MeshPhysicalMaterial({ vertexColors: true, map: t(c), normalMap: t(normal(h, n, 1.5), false), roughness: 1, side: 2, sheen: .28, sheenRoughness: .6, sheenColor: new T.Color('#b8b0a4') }); }
+  S.waren = M({ roughness: .78 }); S.fleisch = M({ roughness: .5 });
   S.loch = M({ color: '#0d0b09', roughness: 1 }); S.tuch = M({ color: '#ffffff', roughness: .95, side: 2, normalMap: S.putz.normalMap, normalScale: V2(.12, .12) }); S.eisen = M({ color: '#2b2a29', roughness: .55, metalness: .7 }); S.stroh1 = S.stroh;
   // Boden: drei Beläge, gemischt über eine Maske
   const erdeH = grob.map((v, i) => v * .8 + fein[i] * .5), z = feldsteine(n, 250), h2 = z.h.map((v, i) => v + fein[i] * .1);
