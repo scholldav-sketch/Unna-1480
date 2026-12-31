@@ -191,6 +191,9 @@ Einzelgeräusche von Freesound, Ausschnitte aus ESC-50 (https://github.com/karol
 
 - Cabbage von Meerschaum Digital, https://sketchfab.com/3d-models/cabbage-654306fc3ae344c7b9e7a9a40faca45b, CC BY 4.0, nach „Cabbage“ von Yu, https://skfb.ly/6XGsq, CC BY 4.0
 - Dinkelkruste (Speltkrust) von Manuel Gerhart, https://sketchfab.com/mgerhart, CC BY 4.0
+- Herring von Amy Scott-Murray, https://sketchfab.com, CC BY 4.0
+- Turnip [20k] von Thomas Flynn, https://sketchfab.com, CC BY 4.0
+- Celeriac head von matousekfoto, https://sketchfab.com, CC BY 4.0
 - Half a bread von Sikozu, https://sketchfab.com, CC BY 4.0
 - Wicker Basket 01 und Yellow Onion von Kuutti Siitonen, Food Apple 01 von Oliver Harries, Poly Haven, CC0 1.0
 - Änderungen: Dreiecke verringert, Bilder verkleinert, zusammengefasst und umgefärbt
