@@ -201,3 +201,13 @@ Einzelgeräusche von Freesound, Ausschnitte aus ESC-50 (https://github.com/karol
 - Burlap Apple Sack von Glowbox 3D, https://sketchfab.com, CC BY 4.0
 - Wicker Basket 01 und Yellow Onion von Kuutti Siitonen, Food Apple 01 von Oliver Harries, Poly Haven, CC0 1.0
 - Änderungen: Dreiecke verringert, Bilder verkleinert, zusammengefasst und umgefärbt
+
+## Tiere (assets/pferd*.jpg, kuh.jpg, schwein.jpg, ziege.jpg, schaf.jpg, js/tier3d.js)
+
+- Horse von MAXDESIGN-3D, https://sketchfab.com, CC BY 4.0
+- Cow von Josué Boisvert, https://sketchfab.com, CC BY 4.0
+- lowpoly pig von fabiotambone, https://sketchfab.com, CC BY 4.0
+- Goat von hendrikReyneke, https://sketchfab.com, CC BY 4.0
+- Sheep-Test (Non-Commercial) von Nyilonelycompany, https://sketchfab.com, CC BY-NC 4.0 (nur nicht-kommerzielle Nutzung)
+
+Alle Modelle sind verändert: verkleinert, umgefärbt, Bewegungen ergänzt.
