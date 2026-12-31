@@ -1,4 +1,5 @@
 // Baut die Stadt aus den Grundrissen in daten.js: Gelände, Häuser, Kirche, Mauer, Tore, Markt.
+import { raster } from './sicht.js';
 import * as T from 'three';
 import { D } from './daten.js';
 import { cv, tex, blattwerk } from './textur.js';
@@ -209,6 +210,7 @@ export async function bau(sz, stufe, melde, jahr = 1480, abend = 0) {
       if (trauf) { // Traufe zur Straße: Haus um 90 Grad gedreht
         b.m.multiply(new T.Matrix4().makeRotationY(PI / 2)); o.sicht = [sicht[1], sicht[2], sicht[3], sicht[0]]; o.vor = 0; haus(b, W1, D1, o); b.m.multiply(new T.Matrix4().makeRotationY(-PI / 2)); b.farbe(holz); tuer(b, (zuf() - .5) * breit * .4, 1.2, 2.05, d / 2 + .07); b.farbe(); } else { const v = V(0, 0, D1 / 2 + 2.5).applyMatrix4(b.m), li = W1 / 2 + o.tx - o.tw / 2, re = W1 / 2 - o.tx - o.tw / 2, pl = Math.max(li, re), br = Math.min(1.9, pl - .75); if (!m1 && !klein && br >= 1.05 && v.x > -21 && v.x < 21 && v.z > -30 && v.z < 38 && Math.hypot(v.x + 18.8, v.z - 6.5) > 6 && Math.hypot(v.x + 4.9, v.z + 27.8) > 6) o.verk = [(li > re ? -1 : 1) * (W1 / 2 - pl / 2 + .02), br]; haus(b, W1, D1, o); } b.moos = 0; }
     if (fb) { b.fe = s => [ft, s === 'bruch' ? 2.2 : 2, fy]; b.ort(x, fy, z, ry); ruine(b, w, d, klein); b.fe = null; } }
+  raster(brand ? [] : D.haeuser.filter((h, i) => h[6] >= 0 && !fehlt.has(i)));
   const imHaus = (x, z) => D.haeuser.some(([a, e, r, w, d, , k], i) => { if (k < 0 || fehlt.has(i) || Math.abs(a - x) > 18 || Math.abs(e - z) > 18) return false; const c = Math.cos(r), s = Math.sin(r), p = x - a, q = z - e; return Math.abs(p * c - q * s) < w / 2 - .3 && Math.abs(p * s + q * c) < d / 2 - .3; });
   // ---------- Zäune ----------
   melde('Zäune und Gärten', .66); await 0;

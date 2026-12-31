@@ -1,0 +1,10 @@
+// Nur zeichnen, was man sieht: Blickfeld und Verdeckung durch Häuser für Menschen und Tiere
+import * as T from 'three';
+const Z = .5, X0 = -300, Z0 = -340, NX = 1240, NZ = 1300, F = new T.Frustum(), M = new T.Matrix4(), S = new T.Sphere(), O = { x: 0, z: 0 };
+let N = null, imH = 0, an = 0, bild = 0;
+// Grundrisse der Häuser als Raster, 40 cm kleiner als die Wand, damit Erker, Tore und Ecken nichts fälschlich verdecken
+export function raster(haeuser) { N = new Uint8Array(NX * NZ); for (const [x, z, r, w, d] of haeuser) { const c = Math.cos(r), s = Math.sin(r), e = Math.hypot(w, d) / 2 + 1, i0 = Math.max(0, (x - e - X0) / Z | 0), i1 = Math.min(NX - 1, (x + e - X0) / Z | 0), j0 = Math.max(0, (z - e - Z0) / Z | 0), j1 = Math.min(NZ - 1, (z + e - Z0) / Z | 0); for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const p = X0 + (i + .5) * Z - x, q = Z0 + (j + .5) * Z - z; if (Math.abs(p * c - q * s) < w / 2 - .4 && Math.abs(p * s + q * c) < d / 2 - .4) N[j * NX + i] = 1; } } }
+export function blick(kam) { kam.updateMatrixWorld(); M.multiplyMatrices(kam.projectionMatrix, kam.matrixWorldInverse); F.setFromProjectionMatrix(M); O.x = kam.position.x; O.z = kam.position.z; bild++; an = 1; imH = N && N[((O.z - Z0) / Z | 0) * NX + ((O.x - X0) / Z | 0)]; }
+const zu = (x, z) => { const dx = x - O.x, dz = z - O.z, l = Math.hypot(dx, dz), n = Math.ceil(l / (Z * .7)), ab = 1 - 2.2 / l; for (let k = 1; k < n; k++) { const t = k / n; if (t > ab) return 0; const i = (O.x + dx * t - X0) / Z | 0, j = (O.z + dz * t - Z0) / Z | 0; if (i >= 0 && j >= 0 && i < NX && j < NZ && N[j * NX + i]) return 1; } return 0; };
+// q merkt sich den letzten Stand der Figur; r schließt ihren Schatten mit ein
+export function sieht(q, p, d, r = 3.6) { if (!an || d < 6 || p.x > 900) return true; S.center.set(p.x, p.y + 1, p.z); S.radius = r; if (!F.intersectsSphere(S)) { q.sA = 0; return false; } if (!N || imH || d < 9) return true; q.sI ??= Math.random() * 6 | 0; if (!q.sA || (bild + q.sI) % 6 === 0) { q.sA = 1; const nx = (p.z - O.z) / d, nz = -(p.x - O.x) / d; q.sV = zu(p.x, p.z) && zu(p.x + nx, p.z + nz) && zu(p.x - nx, p.z - nz); } return !q.sV; }
