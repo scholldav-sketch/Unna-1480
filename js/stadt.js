@@ -2,7 +2,7 @@
 import * as T from 'three';
 import { D } from './daten.js';
 import { cv, tex, blattwerk } from './textur.js';
-import { ware as warenTisch, fernware } from './ware.js';
+import { ware as warenTisch, fernware, laib, mitModellen } from './ware.js';
 import { stoffe, fotoStoffe } from './stoffe.js';
 import { imBrand } from './orte.js';
 import { feuerStoff, zuend } from './brand.js';
@@ -108,7 +108,7 @@ function verkauf(b, x, w, z, holz, art) { const y0 = .92, y1 = 2.08, h = y1 - y0
   b.farbe().vier('loch', [x - w / 2, y0, zf], [x + w / 2, y0, zf], [x + w / 2, y1, zf], [x - w / 2, y1, zf], w, h, 1).farbe(holz).k('bretter', w, .04, .1, x, m + .16, zf + .03);
   b.farbe('#dccbb4').k('bretter', w, .05, .66, x, y0, zf + .33).k('bretter', w + .1, .04, .74, x, y1 + .2, zf + .32, -.5); for (const s of [-1, 1]) { b.farbe(holz).k('eiche', .06, .72, .06, x + s * (w / 2 - .12), y0 - .3, zf + .24, .72).k('eiche', .035, .9, .035, x + s * (w / 2 - .03), y1 - .12, zf + .33, .62); }
   const o = y0 + .025, n = Math.floor(w / .24), X = i => x - w / 2 + w * (i + .5) / n, fach = m + .18, Zz = i => zf + .16 + (i % 2) * .26;
-  if (art === 'brot') { for (let i = 0; i < n * 2; i++) b.farbe(wahl(['#a8743c', '#8f5e2e', '#bd8a4c'])).geo('tuch', new T.SphereGeometry(.1, 10, 7).scale(1.15, .6, 1), X(i % n), o + .05, zf + (i < n ? .18 : .45), 0, zuf() * 6); for (let i = 0; i < n; i++) b.geo('tuch', new T.SphereGeometry(.07, 9, 6).scale(1.2, .7, .5), X(i), fach + .05, zf + .05); }
+  if (art === 'brot') { const N = Math.max(3, Math.floor(w / .33)); for (let i = 0; i < N * 2 - 1; i++) laib(b, zuf, x - w / 2 + w * ((i % N) + .5 + (i >= N ? .5 : 0)) / N, o + (i >= N ? .1 : 0), zf + (i >= N ? .34 : .36), .78, i >= N ? .08 : 0); for (let i = 0; i < N; i++) laib(b, zuf, x - w / 2 + w * (i + .5) / N, fach, zf + .06, .5); }
   if (art === 'schuh') { for (let i = 0; i < n; i++) for (const s of [-.045, .045]) b.farbe(['#4a3022', '#6d4428', '#2f2622'][i % 3]).geo('tuch', new T.SphereGeometry(1, 10, 7).scale(.036, .035, .12), X(i) + s, o + .033, zf + .36).geo('tuch', new T.CylinderGeometry(.034, .036, .11 + (i % 2) * .1, 10), X(i) + s, o + .08 + (i % 2) * .05, zf + .29); b.farbe('#7b5233').geo('tuch', new T.CylinderGeometry(.05, .05, w * .4, 12).rotateZ(PI / 2), x, fach + .06, zf + .06); }
   if (art === 'tuch') { const F = neu() ? ['#2f4a6b', '#7a2f33', '#d8cfb8', '#4b3a55', '#5d6b3a'] : ['#7a2f33', '#5d6b3a', '#a58a5a', '#3f5570', '#d8cfb8']; for (let i = 0; i < n; i++) b.farbe(F[i % 5]).geo('tuch', new T.CylinderGeometry(.07, .07, .52, 12).rotateX(PI / 2), X(i), o + .07, zf + .33).k('tuch', .2, .13, .07, X(i), fach + .07, zf + .045); b.farbe(F[0]).k('tuch', .42, .42, .012, x + w * .2, o - .22, zf + .672); }
   if (art === 'topf') for (let i = 0; i < n; i++) { const g = L([[0, 0], [.07, 0], [.11, .09], [.1, .16], [.06, .2], [.08, .24]]); b.farbe(wahl(['#9a6a48', '#7f6a58', '#a9835c'])).geo('tuch', g, X(i), o, Zz(i)).geo('tuch', g.clone().scale(.5, .7, .5), X(i), fach, zf + .06); }
@@ -173,7 +173,7 @@ function rathaus(b, w, d) { const H = 10.5, s = w / 11.4, f = d / 2, T0 = .26, z
   for (const [x, z, h] of [[0, g * .9, 1.5], [1.05, g * .45, 2.3], [1.15, -g * .05, 2.3]]) { const fu = y + R * (1 - x / X) - .7; b.farbe('#c9b8a4').k('bruch', .6, h + .5, .55, x, fu + (h + .5) / 2, z).farbe('#d8ccb8').geo('quader', new T.BoxGeometry(.74, .12, .69), x, fu + h + .46, z); }
   { const x = X * .66, yg = y + R * (1 - .66), z = -g * .35; b.farbe('#9a7a5c').k('bretter', .9, .55, 1.5, x - .1, yg + .28, z).farbe('#d9b7a6').vier('ziegel', [x + .5, yg + .5, z + .9], [x + .5, yg + .5, z - .9], [x - 1.1, yg + 1.35, z - .9], [x - 1.1, yg + 1.35, z + .9], 1.8, 1.8, 1.75).farbe('#3b3028').k('eiche', .03, .34, 1.1, x + .36, yg + .3, z); } b.farbe(); }
 export async function bau(sz, stufe, melde, jahr = 1480, abend = 0) {
-  zeit = jahr; brand = abend; sd = 1480; nLad = 0; LADEN.length = 0; hindernis.length = 0; tueren.length = 0; melde('Oberflächen', .06); await 0; if (!SG) { SG = stoffe(stufe); await fotoStoffe(SG, stufe); } const S = SG; duennen(); let S2 = S; if (brand) { S2 = SF; if (!S2) { S2 = SF = {}; for (const k in S) S2[k] = S[k]?.isMaterial ? feuerStoff(S[k], k) : S[k]; } } const W = { S, licht: [], beweg: [], feuer: [] }, b = new Bau(S2);
+  zeit = jahr; brand = abend; sd = 1480; nLad = 0; LADEN.length = 0; hindernis.length = 0; tueren.length = 0; melde('Oberflächen', .06); await 0; if (!SG) { SG = stoffe(stufe); await fotoStoffe(SG, stufe); mitModellen(SG.waren.da); } const S = SG; duennen(); let S2 = S; if (brand) { S2 = SF; if (!S2) { S2 = SF = {}; for (const k in S) S2[k] = S[k]?.isMaterial ? feuerStoff(S[k], k) : S[k]; } } const W = { S, licht: [], beweg: [], feuer: [] }, b = new Bau(S2);
   // ---------- Boden ----------
   melde('Gelände', .28); await 0;
   const foto = neu() ? await (S.foto ||= Promise.all(['pflaster.jpg', 'pflaster_n.jpg'].map((n, i) => new T.TextureLoader().loadAsync('assets/' + n).then(t => { t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; if (!i) t.colorSpace = T.SRGBColorSpace; return t; }))).catch(() => (S.foto = null))) : null;

@@ -56,6 +56,7 @@ export async function fotoStoffe(S, stufe) {
   const lade = (n, srgb) => new T.TextureLoader().loadAsync('assets/' + n + '.jpg').then(t => { const gr = srgb ? stufe ? 2048 : 512 : stufe > 1 ? 1024 : 512, i = t.image; if (i.width > gr) t.image = cv(gr, gr, g => g.drawImage(i, 0, 0, gr, gr)); // kleinere Bilder sparen Grafikspeicher
     t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = T.SRGBColorSpace; return t; });
   await Promise.all(Object.entries(FOTO).map(async ([k, [r, tief]]) => { try { const [a, n] = await Promise.all([lade(k, 1), lade(k + '_n')]), m = S[k], alt = [m.map, m.normalMap]; a.repeat.set(r, r); n.repeat.set(r, r); m.map = a; m.normalMap = n; m.normalScale = V2(tief, tief); if (k === 'bruch' || k === 'bretter') alt.forEach(t => t.dispose()); } catch { /* gerechnete Fassung bleibt */ } }));
+  try { const [a, n] = await Promise.all([lade('waren', 1), lade('waren_n')]); S.waren.map = a; S.waren.normalMap = n; S.waren.da = 1; } catch { /* dann bleiben die gerechneten Waren */ }
   S.innen.map = S.putz.map; S.innen.normalMap = S.putz.normalMap;
 }
 export function stoffe(stufe) {
@@ -94,6 +95,7 @@ export function stoffe(stufe) {
   S.wasser = M({ color: '#4c6468', roughness: .05, metalness: .3, envMapIntensity: 1.5 });
   { const n = 256, h = new Float32Array(n * n), ad = (x, y) => { const u = Math.abs(x / n - .5) * 2, v = y / n, q = Math.abs(((v * 5.5 + u * 1.5) % 1) - .5) * 2; return Math.max(Math.exp(-u * 26), Math.pow(q, 9) * (1 - u * .8)); }; S.blatt = M({ map: t(bild(n, (i, x, y) => { const a = ad(x, y), g = .8 + .2 * grob[i % grob.length]; h[i] = a; return [170 * g + a * 85, 182 * g + a * 70, 148 * g + a * 95]; })), roughness: .62, side: 2 });
     S.kruste = M({ map: t(bild(n, (i, x, y) => { const g = grob[i % grob.length], f = grob[(i * 7 + 331) % grob.length], m = f > .74 ? (f - .74) * 2.6 : 0, v = .72 + g * .42; return [230 * v + m * 60, 214 * v + m * 80, 190 * v + m * 100]; })), roughness: .85 }); }
+  S.waren = M({ roughness: .78 });
   S.loch = M({ color: '#0d0b09', roughness: 1 }); S.tuch = M({ color: '#ffffff', roughness: .95, side: 2, normalMap: S.putz.normalMap, normalScale: V2(.12, .12) }); S.eisen = M({ color: '#2b2a29', roughness: .55, metalness: .7 }); S.stroh1 = S.stroh;
   // Boden: drei Beläge, gemischt über eine Maske
   const erdeH = grob.map((v, i) => v * .8 + fein[i] * .5), z = feldsteine(n, 250), h2 = z.h.map((v, i) => v + fein[i] * .1);

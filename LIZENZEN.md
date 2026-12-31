@@ -186,3 +186,10 @@ Einzelgeräusche von Freesound, Ausschnitte aus ESC-50 (https://github.com/karol
 - rustic_stone_wall, Poly Haven, https://polyhaven.com/a/rustic_stone_wall, CC0 1.0 (verkleinert, umgefärbt, neu zusammengesetzt)
 - roof_09, Poly Haven, https://polyhaven.com/a/roof_09, CC0 1.0 (verkleinert, umgefärbt, neu zusammengesetzt)
 - roof_tiles_14, Poly Haven, https://polyhaven.com/a/roof_tiles_14, CC0 1.0 (verkleinert, umgefärbt, neu zusammengesetzt)
+
+## Waren (assets/waren.jpg, assets/waren_n.jpg, js/modelle.js)
+
+- Cabbage von Meerschaum Digital, https://sketchfab.com/3d-models/cabbage-654306fc3ae344c7b9e7a9a40faca45b, CC BY 4.0, nach „Cabbage“ von Yu, https://skfb.ly/6XGsq, CC BY 4.0
+- Dinkelkruste (Speltkrust) von Manuel Gerhart, https://sketchfab.com/mgerhart, CC BY 4.0
+- Wicker Basket 01 und Yellow Onion von Kuutti Siitonen, Food Apple 01 von Oliver Harries, Poly Haven, CC0 1.0
+- Änderungen: Dreiecke verringert, Bilder verkleinert, zusammengefasst und umgefärbt
