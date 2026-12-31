@@ -195,5 +195,9 @@ Einzelgeräusche von Freesound, Ausschnitte aus ESC-50 (https://github.com/karol
 - Turnip [20k] von Thomas Flynn, https://sketchfab.com, CC BY 4.0
 - Celeriac head von matousekfoto, https://sketchfab.com, CC BY 4.0
 - Half a bread von Sikozu, https://sketchfab.com, CC BY 4.0
+- Medieval Jugs von GetDeadEntertainment, https://sketchfab.com, CC BY 4.0
+- Partially glazed medieval jug von The Hunt Museum, https://sketchfab.com, CC BY 4.0
+- Burlap Sack von Clockwork Creations, https://sketchfab.com, CC BY 4.0
+- Burlap Apple Sack von Glowbox 3D, https://sketchfab.com, CC BY 4.0
 - Wicker Basket 01 und Yellow Onion von Kuutti Siitonen, Food Apple 01 von Oliver Harries, Poly Haven, CC0 1.0
 - Änderungen: Dreiecke verringert, Bilder verkleinert, zusammengefasst und umgefärbt
