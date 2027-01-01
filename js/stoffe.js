@@ -51,11 +51,11 @@ function quadersteine(n, grob, fein) {
   return { h, id, ton, f };
 }
 // Fotografierte Oberflächen von Poly Haven: [Wiederholung je Bauteilmaß, Reliefstärke]. Fehlt ein Bild, bleibt die gerechnete Fassung
-const FOTO = { eiche: [1.9, 1.3], putz: [1.3, 1], bretter: [1, 1], ziegel: [.73, 1.2], ziegel2: [.58, 1.2], bruch: [1.3, 1.25] };
+const FOTO = { eiche: [1.9, 1.3], putz: [1.3, 1], bretter: [1, 1], ziegel: [.73, 1.2], ziegel2: [.58, 1.2], bruch: [1.3, 1.25], quader: [1.3, 1.1] };
 export async function fotoStoffe(S, stufe) {
   const lade = (n, srgb) => new T.TextureLoader().loadAsync('assets/' + n + '.jpg').then(t => { const gr = srgb ? stufe ? matchMedia('(pointer:coarse)').matches && stufe < 2 && n !== 'waren' ? 1024 : 2048 : 512 : stufe > 1 ? 1024 : 512, i = t.image; if (i.width > gr) t.image = cv(gr, gr, g => g.drawImage(i, 0, 0, gr, gr)); // kleinere Bilder sparen Grafikspeicher
     t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = T.SRGBColorSpace; return t; });
-  await Promise.all(Object.entries(FOTO).map(async ([k, [r, tief]]) => { try { const [a, n] = await Promise.all([lade(k, 1), lade(k + '_n')]), m = S[k], alt = [m.map, m.normalMap]; a.repeat.set(r, r); n.repeat.set(r, r); m.map = a; m.normalMap = n; m.normalScale = V2(tief, tief); if (k === 'bruch' || k === 'bretter') alt.forEach(t => t.dispose()); } catch { /* gerechnete Fassung bleibt */ } }));
+  await Promise.all(Object.entries(FOTO).map(async ([k, [r, tief]]) => { try { const [a, n] = await Promise.all([lade(k, 1), lade(k + '_n')]), m = S[k], alt = [m.map, m.normalMap]; a.repeat.set(r, r); n.repeat.set(r, r); m.map = a; m.normalMap = n; m.normalScale = V2(tief, tief); if (k === 'bruch' || k === 'bretter' || k === 'quader') alt.forEach(t => t.dispose()); } catch { /* gerechnete Fassung bleibt */ } }));
   try { const [a, n] = await Promise.all([lade('waren', 1), lade('waren_n')]); S.waren.map = a; S.waren.normalMap = n; S.waren.da = 1; } catch { /* dann bleiben die gerechneten Waren */ }
   try { const [a, n] = await Promise.all([lade('fleisch', 1), lade('fleisch_n')]); S.fleisch.map = a; S.fleisch.normalMap = n; S.fleisch.da = 1; } catch { /* dann bleibt das gerechnete Fleisch */ }
   S.innen.map = S.putz.map; S.innen.normalMap = S.putz.normalMap;
