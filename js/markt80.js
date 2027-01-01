@@ -3,6 +3,7 @@ import * as T from 'three';
 import { sackOffen, sackM, krug } from './ware.js';
 const PI = Math.PI;
 export const GATTER = { x: 12.6, z: -6.6, w: .12, l: 2.5, t: 1.9 };
+export const WAGEN = [6.6, 27, .55], JOCH = { u: 3.45, v: .47 }; // Planwagen, Platz der Ochsen davor
 export const STAENDE = { wolle: [13.4, 1.2, -PI / 2 + .06], eisen: [13.1, 6.1, -PI / 2 - .05], salz: [12.6, 11.2, -PI / 2 + .1] };
 const haufen = (z, r, h, n = 22) => { const g = new T.SphereGeometry(r, n, 12, 0, PI * 2, 0, PI / 2), P = g.attributes.position, ph = z() * 9; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), q = P.getZ(i), k = 1 + .09 * Math.sin(x * 38 + ph) * Math.cos(q * 33 + ph) + .05 * Math.sin(y * 60 + x * 21); P.setXYZ(i, x * k, y * h / r * (.9 + .1 * k), q * k); } g.computeVertexNormals(); return g; };
 export function bestuecken(b, art, z) { const y = .892, w = a => a[z() * a.length | 0];
@@ -33,3 +34,8 @@ export function gatter(b, z, hindernis) { const { x, z: q, w, l, t } = GATTER, H
   for (let i = 0; i < 420; i++) b.farbe(f(['#b8a062', '#a08a50', '#c9b57a', '#8a7745'])).k('stroh', .16 + z() * .2, .006, .008, (z() - .5) * 2 * (l - .2), .012 + z() * .035, (z() - .5) * 2 * (t - .2), (z() - .5) * .14, z() * 6, (z() - .5) * .14);
   b.farbe('#8f7a63').k('bretter', 1.2, .04, .34, .9, .12, -t + .36); for (const s of [-1, 1]) b.k('bretter', 1.2, .22, .035, .9, .2, -t + .36 + s * .18).k('bretter', .035, .22, .36, .9 + s * .6, .2, -t + .36); b.farbe('#6d8288').k('wasser', 1.14, .01, .32, .9, .25, -t + .36).farbe(); }
 export const imGatter = (x, z, r = .45) => { const { x: a, z: c, w, l, t } = GATTER, dx = x - a, dz = z - c, u = dx * Math.cos(w) - dz * Math.sin(w), v = dx * Math.sin(w) + dz * Math.cos(w); return Math.abs(u) < l - r && Math.abs(v) < t - r - (u > .1 && v < 0 ? .25 : 0); };
+// Doppeljoch auf den Nacken, Deichsel zum Wagen. x nach vorn, Höhen je Ochse vom Boden
+export function joch(b, hoehe) { const [x, z, w] = WAGEN, { u, v } = JOCH, n = u + .66, c = Math.cos(w), s = Math.sin(w), H = (a, q) => hoehe(x + c * a + s * q, z - s * a + c * q); b.ort(x, 0, z, w); const hL = H(u, -v) + 1.355, hR = H(u, v) + 1.355, hm = (hL + hR) / 2, y = q => hm + (hR - hL) * q / (2 * v), rohr = (P, r, k = 24) => new T.TubeGeometry(new T.CatmullRomCurve3(P.map(p => new T.Vector3(...p))), k, r, 9);
+  const P = []; for (let i = 0; i <= 20; i++) { const q = -.84 + i * .084, a = Math.abs(Math.abs(q) - v); P.push([n, y(q) + .03 * Math.cos(Math.min(1, a / .26) * Math.PI) + (Math.abs(q) < .1 ? .012 : 0), q]); }
+  b.farbe('#8a6440').geo('eiche', rohr(P, .05, 60).scale(1, 1, 1), 0, 0, 0); for (const g of [-1, 1]) { const q = g * v, t = y(q); b.farbe('#a07a50').geo('eiche', rohr([[n, t + .1, q - .2], [n + .01, t - .25, q - .205], [n + .03, t - .5, q - .13], [n + .035, t - .55, q], [n + .03, t - .5, q + .13], [n + .01, t - .25, q + .205], [n, t + .1, q + .2]], .017, 40), 0, 0, 0); }
+  const a = [1.35, H(1.2, 0) + .62, 0], e = [n + .28, hm - .16, 0]; b.farbe('#8f7355').geo('eiche', rohr([a, [(a[0] + e[0]) / 2, (a[1] + e[1]) / 2 - .05, 0], e], .045, 12), 0, 0, 0); b.farbe('#5f4a30').geo('tuch', new T.TorusGeometry(.085, .016, 7, 18).rotateY(Math.PI / 2).scale(1, 1.35, .8), n, hm - .065, 0).farbe(); }
