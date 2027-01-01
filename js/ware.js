@@ -16,6 +16,7 @@ export function fass3d(b, z, x, y, zz, s = 1, liegt = 0, ry = z() * 6.28, hell) 
 export function kiste3d(b, z, x, y, zz, ry, art = z() < .5 ? 'D' : 'L', s = 1) { if (!daH) return 0; b.farbe(art === 'D' ? ['#c9b294', '#b39d84', '#d8c4a2'][z() * 3 | 0] : ['#ffffff', '#ffffff', '#ffffff'][z() * 3 | 0]); if (art === 'L') b.f = new T.Color(1.9, 1.85, 1.75).multiplyScalar(.85 + z() * .4); if (art === 'D') { b.f = new T.Color(1.9, 2.5, 2.35).multiplyScalar(.85 + z() * .45); } b.geo('holz', (MO['kiste' + art] ||= modell('kiste' + art)).clone().scale(s, s, s), x, y, zz, 0, ry, 0, 0); b.farbe(); return 1; }
 export function sackOffen(b, x, zz, r, farbe, z) { b.farbe('#ffffff'); if (da) offen(b, x, zz, r); else b.farbe('#cbb48c').geo('tuch', dreh([[0, 0], [.24, .02], [.27, .25], [.22, .45], [.2, .45], [.2, .36], [0, .36]], 14), x, 0, zz); b.farbe(farbe).geo('putz', new T.SphereGeometry(.17, 16, 8, 0, PI * 2, 0, PI / 2).scale(1, .5, 1), x, .36, zz).farbe(); }
 export function fleischstueck(b, n, x, y, z, ry = 0, s = 1) { if (daF) b.geo('fleisch', (MO[n] ||= modell(n)).clone().scale(s, s, s), x, y, z, 0, ry, 0, 0); }
+export const modelleDa = () => da;
 export function sackM(b, z) { if (!da) return 0; b.farbe(['#ffffff', '#f2e6d2', '#e6dac6'][z() * 3 | 0]); stell(b, 'sack', 0, 0, 0, [1, .92 + z() * .14, 1], 0, .02, .02); return 1; }
 // Das Modell liegt umgekippt (Öffnung nach -x); hier aufgestellt
 const offen = (b, x, zz, r) => { b.farbe('#ffffff'); stell(b, 'sackO', x - .2 * Math.cos(r), .225, zz + .2 * Math.sin(r), 1, r, 0, -PI / 2); };

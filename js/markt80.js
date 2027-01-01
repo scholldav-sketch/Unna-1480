@@ -2,7 +2,7 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { modell } from './modelle.js';
-import { sackOffen, sackM, krug } from './ware.js';
+import { modelleDa, sackOffen, sackM, krug } from './ware.js';
 const PI = Math.PI;
 export const GATTER = { x: 12.6, z: -6.6, w: .12, l: 2.5, t: 1.9 };
 export const WAGEN = [6.6, 27, .55], JOCH = { u: 3.45, v: .47 }; // Planwagen, Platz der Ochsen davor
@@ -22,8 +22,11 @@ const WM = {}; export function bestuecken(b, art, z, werk) { const y = .892, w =
     // Flachs: gehechelte Strähnen, in der Mitte gebunden. Garn: gedrehte Stränge
     for (let i = 0; i < 6; i++) { const x = -.2 + i * .15, r = (z() - .5) * .12; for (let k = 0; k < 7; k++) b.farbe(w(['#cdb884', '#bfa873', '#d9c795'])).geo('stroh', new T.CylinderGeometry(.006, .014, .62, 5).rotateX(PI / 2), x + (k - 3) * .011, y + .02 + (k % 3) * .012, .42, 0, r + (k - 3) * .02); b.farbe('#8f7d52').geo('tuch', new T.TorusGeometry(.036, .007, 5, 14), x, y + .03, .4, 0, r); }
     for (let i = 0; i < 10; i++) b.farbe(w(['#e6dcc4', '#d9cba9', '#8a3a33', '#3f5a78', '#b58a3c'])).geo('woll', new T.TorusGeometry(.062, .024, 7, 18).scale(1, 1.35, 1).rotateX(-PI / 2 + .12), .82 + (i % 4) * .15, y + .022 + (i / 4 | 0) * .036, .28 + (i % 2) * .26, 0, z() * 6);
-    ballen(b, z, -2.45, -.15, 0, PI / 2 + .06); ballen(b, z, -3.2, -.05, 0, PI / 2 - .05); ballen(b, z, -2.83, -.12, .5, PI / 2 + .02); ballen(b, z, -2.9, 1.05, 0, .25, 1);
-    for (const [x, q] of [[-1.75, .45], [-1.7, -.35]]) b.farbe('#c9bd9d').geo('tuch', haufen(z, .34, .62), x, 0, q).farbe('#efe7d3').geo('woll', haufen(z, .25, .16), x, .56, q);
+    if (modelleDa()) { // große Wollsäcke: gestapelt, stehend und offen mit Vlies
+      const ton = () => b.farbe(w(['#ffffff', '#efe3cf', '#ddd0ba'])), sk = (x, zz, y0, ry, l, s = 1.32) => { const g = modell('sack').scale(s, s * (.97 + z() * .08), s * 1.12); if (l) g.rotateX(PI / 2).translate(0, .225 * s * 1.0, -.33 * s); ton().geo('waren', g, x, y0, zz, 0, ry + (z() - .5) * .12, 0, 0); };
+      sk(-2.55, .1, 0, PI / 2, 1); sk(-2.6, -.62, 0, PI / 2, 1); sk(-2.58, -.28, .47, PI / 2 + .05, 1); sk(-3.35, -.5, 0, .3, 0); sk(-3.4, .25, 0, 2.9, 0);
+      for (const [x, q] of [[-1.78, .5], [-1.74, -.3], [-2.5, .95]]) { sackOffen(b, x, q, z() * 6, '#e9dfca', z); b.farbe(w(['#dccfb2', '#cfc0a0', '#e2d7be'])).geo('woll', haufen(z, .158, .2), x, .38, q).geo('woll', haufen(z, .1, .11), x + .05, .46, q - .04).geo('woll', haufen(z, .09, .1), x - .06, .45, q + .04); } b.farbe();
+    } else { ballen(b, z, -2.45, -.15, 0, PI / 2 + .06); ballen(b, z, -3.2, -.05, 0, PI / 2 - .05); ballen(b, z, -2.83, -.12, .5, PI / 2 + .02); }
   } else if (art === 'eisen') {
     for (let i = 0; i < 9; i++) b.farbe('#8a847c').k('zinn', .03, .022, .78, -1.2 + i * .045, y + .012 + (i % 3) * .022, .42, 0, (z() - .5) * .06);
     for (let i = 0; i < 9; i++) b.farbe(w(['#77706a', '#6a645e', '#7f766c'])).geo('zinn', hufeisen(), -.7 + (i % 3) * .14, y + .002, .2 + (i / 3 | 0) * .17, 0, (z() - .5) * 1.4);
