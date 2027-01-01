@@ -1,7 +1,7 @@
 // Rufe und Gespräche als Text (nur in der Nähe), dazu Marktgeräusche und Stimmengewirr aus freien Aufnahmen (siehe Quellen).
 import { SAETZE, GERAEUSCHE } from './saetze.js';
 const holen = {}, zuf = (a, b) => a + Math.random() * (b - a), eins = a => a[Math.random() * a.length | 0];
-const laden = (ac, n) => holen[n] ||= fetch('assets/ton/' + n + '.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => new Promise((ok, no) => ac.decodeAudioData(b, ok, no))).catch(() => { delete holen[n]; return null; });
+const laden = (ac, n) => holen[n] ||= fetch('assets/ton/' + n + '.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => new Promise((ok, no) => (typeof OfflineAudioContext === 'undefined' ? ac : (() => { try { return new OfflineAudioContext(1, 1, 24000); } catch { return ac; } })()).decodeAudioData(b, ok, no))).catch(() => { delete holen[n]; return null; });
 let spur = null;
 // Kurzer Hall zwischen den Häusern, einmal errechnet und von allen Geräuschen geteilt
 const HALL = new WeakMap(); function hall(ac, raus) { let h = HALL.get(ac); if (h) return h; const n = ac.sampleRate * .9 | 0, b = ac.createBuffer(2, n, ac.sampleRate); for (let k = 0; k < 2; k++) { const d = b.getChannelData(k); let l = 0; for (let i = 0; i < n; i++) { const t = i / ac.sampleRate; l += ((Math.random() * 2 - 1) - l) * (.55 - .45 * Math.min(1, t * 2)); d[i] = t < .012 ? 0 : l * Math.exp(-t * 6.5); } for (const [t, v] of [[.021, .5], [.037, .38], [.058, .3], [.083, .22]]) d[(t + k * .004) * ac.sampleRate | 0] += v; } h = ac.createConvolver(); h.buffer = b; const g = ac.createGain(); g.gain.value = .5; h.connect(g).connect(raus); HALL.set(ac, h); return h; }

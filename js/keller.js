@@ -1,7 +1,7 @@
 // Weinhaus der Stadt um 1480 und Weinkeller unter dem Rathaus 1723. Belege: Weinordnung von 1478 (Unna, Nr. 58) und Gebhardt S. 80; Räume und Möbel sind ergänzt
 import * as T from 'three';
 import { werk } from './wirt.js';
-import { krug, laib, tischtuch } from './ware.js';
+import { krug, laib, tischtuch, fass3d } from './ware.js';
 const PI = Math.PI, BK = [6.2, 2.1];
 export const WEIN = { x: 1310, L: 11, B: 3.5, H: 3.1, grund: [.8, .73, .66], licht: [[2.9, 1.2, 1.7, 1.7, 1], [4.3, 1.2, 1.7, 1.7, 1], [BK[0], .8, BK[1], 5, .6], [7.5, 1.5, -1.1, 2.6, .7], [9.9, 1.75, 2.2, 1.3, 1]], fenster: [[3.3, 1.75, 3.5], [7.7, 1.75, 3.5], [0, 1.8, 2.75], [0, 1.8, -2.75]] };
 export const KELLER = { x: 1420, L: 11, B: 2.4, H: 3, vorn: 1.45, seite: .3, grund: [.78, .73, .68], licht: [[3.6, 1.95, .5, 6, .5], [8.3, 1.95, .2, 6, .5], [7.9, 1.2, -1.75, 2, .9], [5.6, 1.3, 3.4, 1.6, .9]], fenster: [[0, 1.9, 0]] };
@@ -46,7 +46,7 @@ export function ratskeller(b, W, hindernis, zuf) {
   // Fasslager links in zwei Lagen
   for (const z of [-2.15, -1.55]) balken(4.5, .15, .15, 4.6, .24, z, '#8d765f'); for (const x of [2.6, 4.1, 5.4, 6.7]) for (const z of [-2.15, -1.55]) b.farbe('#8d765f').k('eiche', .15, .18, .15, x, .09, z); for (const x of [3, 4, 5, 6]) { rolle(x, .72, -1.83, 1.24); hin(x, -1.85, .58); hin(x + .5, -1.9, .5); } for (const x of [3.5, 4.5, 5.5]) rolle(x, 1.38, -1.8, .98);
   // Stehendes Fass als Tisch, Flaschen im Regal, Trichter, Kübel, Leiter
-  const steh = (x, z, s = 1) => { b.farbe(wahl(['#a58a6d', '#8f765c'])).geo('bretter', dre([[0, 0], [.27, 0], [.33, .28], [.345, .45], [.33, .62], [.27, .9], [.25, .9], [.25, .87], [0, .87]].map(p => [p[0] * s, p[1] * s]), 26), x, 0, z, 0, 0, 0, .9); for (const [y, r] of [[.07, .292], [.24, .325], [.66, .325], [.83, .292]]) b.farbe().geo('eisen', new T.CylinderGeometry(r * s, r * s, .045 * s, 26, 1, true), x, y * s, z); hin(x, z, .38 * s); };
+  const steh = (x, z, s = 1) => { if (fass3d(b, zuf, x, 0, z, s * .975)) { hin(x, z, .38 * s); return; } b.farbe(wahl(['#a58a6d', '#8f765c'])).geo('bretter', dre([[0, 0], [.27, 0], [.33, .28], [.345, .45], [.33, .62], [.27, .9], [.25, .9], [.25, .87], [0, .87]].map(p => [p[0] * s, p[1] * s]), 26), x, 0, z, 0, 0, 0, .9); for (const [y, r] of [[.07, .292], [.24, .325], [.66, .325], [.83, .292]]) b.farbe().geo('eisen', new T.CylinderGeometry(r * s, r * s, .045 * s, 26, 1, true), x, y * s, z); hin(x, z, .38 * s); };
   steh(7.9, -1.75); kerze(7.9, .875, -1.82); becher(7.78, .875, -1.62); b.farbe('#fff'); krug(b, zuf, 8.04, .875, -1.66, 2, .8); steh(8.75, -1.9); steh(9.5, -1.8, .9); steh(10.35, -1.7);
   const fla = (x, y, z, lieg = 0) => { b.farbe(wahl(['#25331f', '#2f3a1c', '#1c2a20'])).geo('zinn', dre([[0, .01], [.06, 0], [.075, .03], [.078, .08], [.06, .125], [.022, .16], [.016, .22], [.021, .224], [.021, .234], [.012, .236], [0, .236]], 16), x, y, z, lieg ? -PI / 2 : 0).farbe('#b08d5c').z('putz', .012, .025, x, y + (lieg ? .0 : .245), z + (lieg ? -.245 : 0), .012, 8, lieg ? PI / 2 : 0); };
   for (const y of [.3, .75, 1.2, 1.6]) b.farbe('#8d765f').k('bretter', 2.5, .04, .34, 8.9, y, 2.17); for (const x of [7.65, 8.9, 10.15]) b.farbe('#7d6853').k('eiche', .07, 1.66, .34, x, .83, 2.17); for (const y of [.32, .77, 1.22]) for (let i = 0; i < 13; i++) if (zuf() < .82) fla(7.83 + i * .18 + (i > 5 ? .06 : 0), y, 2.14 + zuf() * .06); for (const x of [7.8, 8.3, 8.8, 9.3, 9.8]) hin(x, 2.15, .26);
