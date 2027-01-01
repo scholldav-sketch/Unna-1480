@@ -215,3 +215,10 @@ Einzelgeräusche von Freesound, Ausschnitte aus ESC-50 (https://github.com/karol
 - Sheep-Test (Non-Commercial) von Nyilonelycompany, https://sketchfab.com, CC BY-NC 4.0 (nur nicht-kommerzielle Nutzung)
 
 Alle Modelle sind verändert: verkleinert, umgefärbt, Bewegungen ergänzt.
+
+## Instrumente, Werkzeug und Ochsen
+
+- Querflöte (`js/floete3d.js`, `assets/querfloete.jpg`): nach „Dwarsfluit | transverse flute (1500-1550)“, Archeologiemuseum Huis van Hilde, bearbeitet. Diese beiden Dateien stehen unter CC BY-SA 4.0.
+- Trommel: „785 DANBOLINA“, Soinuenea. Flöte: „Wooden Flute“, GoroGenio. Werkzeug: „Medieval Tools Set“, Thangzy (`js/werkzeug3d.js`, `assets/trommel.jpg`, `assets/werkzeug.jpg`). Ochsen: „Double Ox walk“, Bazsi1986 (`assets/ochse.jpg`, in `js/tier3d.js`). Alle CC BY 4.0, bearbeitet.
+
+Die vollständige Liste aller Modelle und Bilder steht in `quellen.html`.
