@@ -1,12 +1,17 @@
 // Zusätzliche Stände um 1480. Wolle, Flachs, Garn und Eisen mussten laut Akziseordnung zur Stadtwaage, sie wurden also hier gehandelt. Anordnung und Aussehen sind ergänzt
 import * as T from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { modell } from './modelle.js';
 import { sackOffen, sackM, krug } from './ware.js';
 const PI = Math.PI;
 export const GATTER = { x: 12.6, z: -6.6, w: .12, l: 2.5, t: 1.9 };
 export const WAGEN = [6.6, 27, .55], JOCH = { u: 3.45, v: .47 }; // Planwagen, Platz der Ochsen davor
 export const STAENDE = { wolle: [13.4, 1.2, -PI / 2 + .06], eisen: [13.1, 6.1, -PI / 2 - .05], salz: [12.6, 11.2, -PI / 2 + .1] };
 const haufen = (z, r, h, n = 22) => { const g = new T.SphereGeometry(r, n, 12, 0, PI * 2, 0, PI / 2), P = g.attributes.position, ph = z() * 9; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), q = P.getZ(i), k = 1 + .09 * Math.sin(x * 38 + ph) * Math.cos(q * 33 + ph) + .05 * Math.sin(y * 60 + x * 21); P.setXYZ(i, x * k, y * h / r * (.9 + .1 * k), q * k); } g.computeVertexNormals(); return g; };
-export function bestuecken(b, art, z) { const y = .892, w = a => a[z() * a.length | 0];
+// Hufeisen nach eigener Zeichnung: breite Zehe, schmale Schenkel, sechs Nagellöcher, umgebogene Stollen. Liegt flach, etwa 13 cm lang
+let HE = null; const hufeisen = () => { if (HE) return HE.clone(); const B = [], n = 26, k = u => { const w = -.62 + u * (PI + 1.24), e = Math.abs(u - .5) * 2; return [Math.cos(w) * (.05 - .004 * e ** 4), Math.sin(w) * .058 * (Math.sin(w) < 0 ? 1.25 : 1), .0125 - .0045 * e]; }, r = (u, q) => { const [x, y, b] = k(u), [x1, y1] = k(u - .01), [x2, y2] = k(u + .01), l = Math.hypot(x2 - x1, y2 - y1); return new T.Vector2(x + (y2 - y1) / l * b * q, y - (x2 - x1) / l * b * q); }; for (let i = 0; i <= n; i++) B.push(r(i / n, 1)); for (let i = n; i >= 0; i--) B.push(r(i / n, -1)); const s = new T.Shape(B); for (const u of [.2, .29, .38, .62, .71, .8]) { const p = r(u, .25); s.holes.push(new T.Path().absellipse(p.x, p.y, .0026, .0026, 0, PI * 2, true)); }
+  const t = [new T.ExtrudeGeometry(s, { depth: .006, bevelEnabled: true, bevelSize: .0015, bevelThickness: .0015, bevelSegments: 2, curveSegments: 6 }).toNonIndexed(), ...[0, 1].map(u => { const p = r(u ? .985 : .015, 0); return new T.BoxGeometry(.014, .011, .012).translate(p.x, p.y, .011).toNonIndexed(); })]; HE = mergeGeometries(t).rotateX(-PI / 2); return HE.clone(); };
+const WM = {}; export function bestuecken(b, art, z, werk) { const y = .892, w = a => a[z() * a.length | 0];
   if (art === 'wolle') {
     for (const [x, q, r, h] of [[-1.05, .36, .24, .3], [-.58, .5, .2, .24], [-.72, .18, .17, .2]]) b.farbe(w(['#efe7d3', '#e2d6bc', '#cbbfa8'])).geo('woll', haufen(z, r, h), x, y, q);
     // Flachs: gehechelte Strähnen, in der Mitte gebunden. Garn: gedrehte Stränge
@@ -15,11 +20,13 @@ export function bestuecken(b, art, z) { const y = .892, w = a => a[z() * a.lengt
     for (const [x, q] of [[-1.75, .45], [-1.7, -.35]]) b.farbe('#c9bd9d').geo('tuch', haufen(z, .34, .62), x, 0, q).farbe('#efe7d3').geo('woll', haufen(z, .25, .16), x, .56, q);
   } else if (art === 'eisen') {
     for (let i = 0; i < 9; i++) b.farbe('#8a847c').k('zinn', .03, .022, .78, -1.2 + i * .045, y + .012 + (i % 3) * .022, .42, 0, (z() - .5) * .06);
-    for (let i = 0; i < 9; i++) b.farbe('#948e86').geo('zinn', new T.TorusGeometry(.052, .011, 6, 16, 4.6).scale(1, 1.15, .6).rotateX(PI / 2), -.62 + (i % 3) * .14, y + .01 + (i % 2) * .012, .2 + (i / 3 | 0) * .17, 0, z() * 6);
-    for (let i = 0; i < 4; i++) { const x = -.05 + i * .17; b.farbe('#8b8780').geo('zinn', new T.TorusGeometry(.13, .009, 5, 18, 3.3).scale(1, 1, .5).rotateX(PI / 2), x, y + .012, .32, 0, .3 + i * .1).farbe('#9a7a56').z('eiche', .014, .13, x - .13, y + .016, .5, .014, 7, PI / 2); }
-    for (let i = 0; i < 6; i++) { const x = .72 + i * .075; b.farbe('#a8a49c').k('zinn', .018, .004, .17, x, y + .01, .3).farbe(w(['#6b4a30', '#4a3424', '#7d5a3a'])).k('eiche', .022, .018, .1, x, y + .012, .435); }
+    for (let i = 0; i < 9; i++) b.farbe(w(['#77706a', '#6a645e', '#7f766c'])).geo('zinn', hufeisen(), -.7 + (i % 3) * .14, y + .002, .2 + (i / 3 | 0) * .17, 0, (z() - .5) * 1.4);
+    for (let i = 0; i < 2; i++) { const x = 1.08 + i * .14; b.farbe('#a29d95').geo('zinn', new T.TorusGeometry(.13, .009, 5, 18, 3.3).scale(1, 1, .5).rotateX(PI / 2), x, y + .012, .2, 0, .3 + i * .1).farbe('#9a7a56').z('eiche', .014, .13, x - .13, y + .016, .38, .014, 7, PI / 2); }
+    // Zangen, Hämmer und Meißel
+    if (werk) { b.farbe(); for (const [n, x, q, ry] of [['zangeA', -.19, .42, .03], ['zangeB', -.02, .42, -.05], ['kneif', .12, .34, .08], ['zangeC', .25, .36, -.04], ['hammerA', .42, .3, .05], ['hammerC', .59, .28, -.06], ['hammerB', .1, .66, 1.5], ['meisselA', -.3, .67, 1.45], ['meisselC', -.3, .71, 1.62], ['schlegel', -1.5, .55, .5]]) b.geo('werkzeug', (WM[n] ||= modell(n)).clone(), x, n === 'schlegel' ? .02 : y + .001, q, 0, ry, 0, 0); }
+    for (let i = 0; i < 4; i++) { const x = .76 + i * .07; b.farbe('#a8a49c').k('zinn', .018, .004, .17, x, y + .01, .3).farbe(w(['#6b4a30', '#4a3424', '#7d5a3a'])).k('eiche', .022, .018, .1, x, y + .012, .435); }
     for (const [x, q, r] of [[.85, .66, .12], [1.14, .6, .15]]) b.farbe('#6a6660').geo('zinn', new T.LatheGeometry([[0, 0], [.7, .03], [1, .4], [.95, .95], [1.05, 1], [.9, 1], [.88, .5], [0, .12]].map(p => new T.Vector2(p[0] * r, p[1] * r * 1.25)), 20), x, y, q);
-    b.farbe('#8f8a82'); for (let i = 0; i < 46; i++) b.k('zinn', .005, .005, .055, .42 + (z() - .5) * .16, y + .006 + z() * .025, .62 + (z() - .5) * .14, (z() - .5) * .8, z() * 6);
+    b.farbe('#8f8a82'); for (let i = 0; i < 46; i++) b.k('zinn', .005, .005, .055, .5 + (z() - .5) * .16, y + .006 + z() * .025, .62 + (z() - .5) * .14, (z() - .5) * .8, z() * 6);
   } else {
     // Salz in offenen Säcken und Mulden, Schaufel, Maß und Handwaage
     for (const [x, q] of [[-1.72, .1], [-1.7, .75], [1.75, .2]]) sackOffen(b, x, q, z() * 6, '#f4f2ec', z);

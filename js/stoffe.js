@@ -61,6 +61,7 @@ export async function fotoStoffe(S, stufe) {
   try { const [a, n] = await Promise.all([lade('holz', 1), lade('holz_n')]); S.holz.map = a; S.holz.normalMap = n; S.holz.da = 1; } catch { /* dann bleiben die gerechneten Fässer */ }
   try { S.erde = await Promise.all([lade('erde', 1), lade('erde_n'), lade('schlamm')]); } catch { /* dann bleibt die gerechnete Erde */ }
   try { S.gras = await Promise.all([lade('gras', 1), lade('gras_n')]); } catch { /* dann bleibt das gerechnete Gras */ }
+  try { S.werkzeug.map = await lade('werkzeug', 1); S.werkzeug.da = 1; } catch { /* dann ohne Werkzeug */ }
   S.innen.map = S.putz.map; S.innen.normalMap = S.putz.normalMap;
 }
 export function stoffe(stufe) {
@@ -117,7 +118,7 @@ export function stoffe(stufe) {
   // Gewalktes Wolltuch: Fäden kaum zu sehen, feiner Flaum, weicher Schimmer am Rand
   { const n = 512, h = new Float32Array(n * n), c = cv(n, n, g => { g.drawImage(bild(n, (i, x, y) => { const k = Math.sin((x + y) / n * Math.PI * 2 * 58) * .5 + .5, v = .87 + (fein[i % fein.length] - .5) * .16 + (grob[i % grob.length] - .5) * .1 + k * .035; return [255 * v, 253 * v, 249 * v]; }), 0, 0); for (let i = 0; i < 15000; i++) { const x = rnd() * n, y = rnd() * n, a = rnd() * 6.3, l = 3 + rnd() * 9, v = rnd() < .5 ? 255 : 150; g.strokeStyle = `rgba(${v},${v},${v},${.1 + rnd() * .16})`; g.lineWidth = .7; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a) * l * .6 + 2, y + Math.sin(a) * l * .6, x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); } }), d = c.getContext('2d').getImageData(0, 0, n, n).data; for (let i = 0; i < h.length; i++) h[i] = d[i * 4] / 255;
     S.woll = new T.MeshPhysicalMaterial({ vertexColors: true, map: t(c), normalMap: t(normal(h, n, 1.5), false), roughness: 1, side: 2, sheen: .28, sheenRoughness: .6, sheenColor: new T.Color('#b8b0a4') }); }
-  S.waren = M({ roughness: .78 }); S.fleisch = M({ roughness: .5 }); S.holz = M({ roughness: .82 });
+  S.waren = M({ roughness: .78 }); S.fleisch = M({ roughness: .5 }); S.holz = M({ roughness: .82 }); S.werkzeug = M({ roughness: .55, metalness: .3 });
   S.loch = M({ color: '#0d0b09', roughness: 1 }); S.tuch = M({ color: '#ffffff', roughness: .95, side: 2, normalMap: S.putz.normalMap, normalScale: V2(.12, .12) }); S.eisen = M({ color: '#2b2a29', roughness: .55, metalness: .7 }); S.stroh1 = S.stroh;
   // Boden: drei Beläge, gemischt über eine Maske
   const erdeH = grob.map((v, i) => v * .8 + fein[i] * .5), z = feldsteine(n, 250), h2 = z.h.map((v, i) => v + fein[i] * .1);
