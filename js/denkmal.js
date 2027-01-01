@@ -27,8 +27,32 @@ export function gewand(kopf, rechts, links) { const L = [];
   // Fahne: Stange und Tuch, das in Falten an der Stange hängt und hinter die Schulter fällt
   const sx = links.x + .012, sz = links.z + .03; L.push(new T.CylinderGeometry(.0135, .016, 2.62, 10).translate(sx, 1.32, sz), new T.SphereGeometry(.026, 12, 8).translate(sx, 2.63, sz), new T.SphereGeometry(1, 10, 8).scale(.028, .085, .012).translate(sx, 2.73, sz));
   L.push(haut(54, 96, (t, u) => { const w = u * 2 * PI, auf = sm(0, .28, t), fa = falte(w * 3.5 + Math.sin(t * 4 + w) * .9), q = .016 + .085 * auf + .03 * sm(.3, .75, t) - .035 * sm(.8, 1, t), R = q * (.72 + .42 * fa), ende = .11 * Math.sin(w * 1.5 + 1) * sm(.75, 1, t); return [sx + .035 * auf + Math.sin(w) * R * .95 + .02 * Math.sin(t * 5), 2.56 - t * 1.72 + ende, sz - .075 * auf - .05 * sm(.3, 1, t) + Math.cos(w) * R * .8, .55 + .45 * fa]; }));
-  // Lorbeerzweig in der gesenkten Rechten
-  const r = rechts; L.push(...zweig([V(r.x + .02, r.y - .05, r.z - .05), V(r.x - .005, r.y + .0, r.z + .05), V(r.x - .03, r.y + .03, r.z + .17), V(r.x - .05, r.y + .11, r.z + .28), V(r.x - .06, r.y + .24, r.z + .34)], .009, 10, .05)); return L; }
+  // Vorgestreckte Rechte mit etwas Kurzem, Dunklem, Gebogenem (Karten 6763, 6915, 6922): hier ein knapper Lorbeerzweig
+  const r = rechts, dunkel = g => { const n = g.attributes.position.count; g.setAttribute('color', new T.Float32BufferAttribute(new Float32Array(n * 3).fill(.3), 3)); return g; }; L.push(...zweig([V(r.x + .02, r.y - .03, r.z - .05), V(r.x, r.y - .005, r.z + .04), V(r.x - .01, r.y + .03, r.z + .13), V(r.x - .015, r.y + .1, r.z + .2)], .014, 9, .034).map(dunkel)); return L; }
+// Verwitterter Stein: Körnung, Scharrierung, Poren, Regenspuren und Ruß, berechnet aus der Lage im Raum. Kommt ohne Bilddateien aus
+export function steinhaut(m, { russ = .5, hieb = 1, streif = .5, tief = 1 } = {}) { const f = v => v.toFixed(3);
+  m.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vSt, vSn;').replace('#include <project_vertex>', '#include <project_vertex>\nvSt = (modelMatrix * vec4(transformed, 1.)).xyz; vSn = normalize(mat3(modelMatrix) * objectNormal);');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vSt, vSn; float stH = 0., stF = 1.;
+float sh(vec3 p){ p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
+float sn(vec3 x){ vec3 i = floor(x), f = fract(x); f *= f * (3. - 2. * f); return mix(mix(mix(sh(i), sh(i + vec3(1,0,0)), f.x), mix(sh(i + vec3(0,1,0)), sh(i + vec3(1,1,0)), f.x), f.y), mix(mix(sh(i + vec3(0,0,1)), sh(i + vec3(1,0,1)), f.x), mix(sh(i + vec3(0,1,1)), sh(i + vec3(1,1,1)), f.x), f.y), f.z); }`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+{ vec3 n = normalize(vSn); float w = length(fwidth(vSt)), nah = 1. - smoothstep(.004, .02, w), mit = 1. - smoothstep(.03, .14, w); stF = nah;
+  float a = sn(vSt * 2.3), b = sn(vSt * 7.1 + 9.), c = mix(.5, sn(vSt * 31.), mit), d = mix(.5, sn(vSt * 118.), nah);
+  float pore = smoothstep(.74, .86, sn(vSt * 62.)) * nah, steil = 1. - smoothstep(.45, .8, abs(n.y));
+  // Scharrierung: feine schräge Hiebe, nur auf stehenden Flächen und nur aus der Nähe
+  float q = abs(n.x) > abs(n.z) ? vSt.z : vSt.x, h = sin((q * 1. + vSt.y * .22 + b * .012) * 300.) * nah * steil * smoothstep(.25, .6, a) * ${f(hieb)};
+  // Regenfahnen laufen senkrecht herunter, unter Vorsprüngen sammelt sich Ruß
+  float fa = sn(vec3(vSt.x * 17., vSt.y * .9, vSt.z * 17.)) * .65 + sn(vec3(vSt.x * 41., vSt.y * 1.7, vSt.z * 41.)) * .35 * mit + .175 * (1. - mit);
+  float lauf = smoothstep(.5, .78, fa) * steil * smoothstep(.2, .7, a + .2);
+  float oben = smoothstep(.5, .9, n.y), unten = smoothstep(.1, .75, -n.y);
+  vec3 k = vec3(.74 + .3 * a + .2 * (b - .5) + .3 * (c - .5) + .26 * (d - .5) - .3 * pore + .05 * h);
+  k *= mix(vec3(1.), vec3(1.05, .99, .92), b); k *= 1. - lauf * ${f(streif)}; k *= 1. - unten * ${f(russ)} * (.5 + .5 * b); k *= 1. - smoothstep(.52, .8, sn(vSt * 1.3 + 40.)) * ${f(russ)} * .5;
+  k = mix(k, k * vec3(.86, .95, .78), oben * smoothstep(.45, .7, b) * .7); // Flechten und Moos oben
+  diffuseColor.rgb *= k * 1.12; stH = ((c - .5) * .010 + (d - .5) * .0036 - pore * .0045 + h * .0011 + (b - .5) * .012) * ${f(tief)}; }`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+{ vec3 X = dFdx(vViewPosition), Y = dFdy(vViewPosition), R1 = cross(Y, normal), R2 = cross(normal, X); float e = dot(X, R1); vec3 g = sign(e) * (dFdx(stH) * R1 + dFdy(stH) * R2); normal = normalize(max(abs(e), 1e-9) * normal + g); }`); };
+  const k = 'stein' + [russ, hieb, streif, tief]; m.customProgramCacheKey = () => k; return m; }
 // Kopf einer Figur als flaches Relief: alles oberhalb des Halses ausschneiden und in der Tiefe stauchen
 export function relief(g, K, art) { const y0 = K.y - .045, P = g.attributes.position, I = g.index, Q = [], nimm = (p, ix, alle) => { for (let i = 0; i < ix.count; i += 3) { const a = [ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)]; if (alle || a.every(k => p.getY(k) > y0)) for (const k of a) Q.push(p.getX(k), p.getY(k), p.getZ(k)); } }, dazu = q => nimm(q.attributes.position, q.index, 1); nimm(P, I);
   // Kopf geradeaus drehen: Die Nasenspitze liegt am weitesten von der Achse entfernt
