@@ -13,7 +13,7 @@ export const TOUR = {
   1723: [
     ['Marktplatz', 'Willkommen im Unna des Jahres 1723! Die Stadt gehört zu Preußen und hat knapp 1500 Einwohner. Es ist kurz vor dem 27. Februar. Noch ahnt niemand, dass bald fast ein Drittel der Stadt abbrennen wird.'],
     ['Rathaus', 'Das Rathaus steht hier seit 1489. Unten liegen Weinkeller und Gefängnis, oben tagen Rat und Gericht. Viel zu sagen hat der Rat nicht mehr: 1718 nahm der König der Stadt ihre freie Ratswahl.'],
-    ['Fontaine', 'Das Becken ist fast neu, erst 1720 hat es ein Meister aus Tirol gebaut. Das Wasser kommt durch Holzrohre von weit draußen. Wenige Wochen später wird man hier um Löschwasser rennen.'],
+    ['Fontaine', 'Der Brunnen ist fast neu, von 1720. Wie er aussah, weiß niemand, du siehst die Form des Nachfolgers von 1753. Das Wasser kommt durch Holzrohre von weit draußen. Wenige Wochen später wird man hier um Löschwasser rennen.'],
     ['Markt 10', 'Dieses Haus kennst du vielleicht: Es steht heute noch. Achte auf die geschnitzten Fächer und Bögen. Gebaut wurde es Ende des 16. Jahrhunderts, da war es 1723 schon über 100 Jahre alt.'],
     ['Hauptwache', 'Vor der Wache stehen Soldaten, denn eine ganze Kompanie liegt in der Stadt. Sie wohnen bei den Bürgern. Das Holz der Wache stammt vom alten Brunnenhaus, das man 1719 abgerissen hat.'],
     ['Stadtkirche', 'Mit 900 Talern ist sie das teuerste Gebäude der Stadt. 1660 stürzte bei einem Erdbeben die Turmspitze ein. Beim großen Brand wird es sie wieder treffen: Spitze, Glocken und Dach gehen verloren.'],
