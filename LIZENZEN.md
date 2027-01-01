@@ -220,5 +220,6 @@ Alle Modelle sind verändert: verkleinert, umgefärbt, Bewegungen ergänzt.
 
 - Querflöte (`js/floete3d.js`, `assets/querfloete.jpg`): nach „Dwarsfluit | transverse flute (1500-1550)“, Archeologiemuseum Huis van Hilde, bearbeitet. Diese beiden Dateien stehen unter CC BY-SA 4.0.
 - Trommel: „785 DANBOLINA“, Soinuenea. Flöte: „Wooden Flute“, GoroGenio. Werkzeug: „Medieval Tools Set“, Thangzy (`js/werkzeug3d.js`, `assets/trommel.jpg`, `assets/werkzeug.jpg`). Ochsen: „Double Ox walk“, Bazsi1986 (`assets/ochse.jpg`, in `js/tier3d.js`). Alle CC BY 4.0, bearbeitet.
+- Musik der Spielleute (`assets/ton/spielleute.mp3`): mit Suno erzeugt, Rechte beim Betreiber des Rundgangs nach den Bedingungen von Suno. Nicht zur freien Weiterverwendung freigegeben.
 
 Die vollständige Liste aller Modelle und Bilder steht in `quellen.html`.
