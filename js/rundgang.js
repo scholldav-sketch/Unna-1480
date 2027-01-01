@@ -1,6 +1,13 @@
 // Geführter Rundgang: acht Stationen je Zeit, kurz erzählt. Gleiche Quellen wie die Ortstexte
 import { orte } from './orte.js';
 export const TOUR = {
+  1916: [
+    ['Marktplatz', 'Willkommen im Kaiserreich! Es ist um 1916, mitten im Ersten Weltkrieg. Der Markt ist derselbe wie 1480 und 1723, aber fast alles sieht anders aus. So zeigen es alte Postkarten.'],
+    ['Germania', 'Das Kriegerdenkmal steht seit 1884 mitten auf dem Markt. Für alle heißt es nur die Germania. 1939 wird man es abreißen.'],
+    ['Altes Rathaus', 'Hier stand früher das Gildehaus. Seit 1833 war dies das Rathaus, bis die Verwaltung 1914 umzog. Die Bögen von heute fehlen noch, sie kommen erst 1924.'],
+    ['Haltestelle am Markt', 'Die Straßenbahn aus Dortmund kommt seit 1906 bis hierher. Aus der Bahnhofstraße kommt die Kleinbahn aus Kamen und Werne. Pass auf, wenn es klingelt! Der Wagen bremst, wenn jemand auf dem Gleis steht.'],
+    ['Haus von 1889', 'Kommt dir die Stelle bekannt vor? Hier stand das mittelalterliche Rathaus mit dem Weinkeller. 1881 wurde es verkauft und abgerissen.'],
+    ['Markt 10', 'Letzte Station, ein alter Bekannter: Das Fachwerk von 1723 steckt noch darunter, ist aber verputzt. Heute ist es wieder zu sehen.']],
   1480: [
     ['Marktplatz', 'Willkommen in Unna um 1480! Hier am Markt läuft alles zusammen: Der Hellweg führt mitten durch die Stadt. Schau dich um, an den Ständen gibt es Butter, Käse, Tuch und Hering aus dem Fass. Mit etwas Glück zieht gerade die Prozession mit dem Marienbild vorbei.'],
     ['Waagehaus', 'Wer schwere Waren verkauft, muss hierher. Gewogen werden Butter, Speck, Eisen, Wolle und Wachs, und für jedes Wiegen kassiert die Stadt Geld. So steht es in der Ordnung von 1427.'],

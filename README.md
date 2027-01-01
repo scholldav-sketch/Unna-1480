@@ -1,16 +1,17 @@
 # Unna damals
 
-Version 1.32.0 · [Spiel öffnen](https://scholldav-sketch.github.io/Unna-1480/)
+Version 1.33.0 · [Spiel öffnen](https://scholldav-sketch.github.io/Unna-1480/)
 
 Virtueller 3D-Stadtrundgang durch Unna innerhalb der Stadtmauer, direkt im Browser:
 
 - **Um 1480:** Hansestadt mit Wehrgang auf dem Erdwall
 - **1723:** ein Wintertag kurz vor dem großen Brand
 - **Brandabend:** der Stadtbrand vom 27. Februar 1723, Minute für Minute
+- **Um 1916:** der Marktplatz im Kaiserreich mit Germania-Denkmal und Straßenbahn, nach alten Postkarten (nur der Markt)
 
 ## Bedienung
 
-- Rundgang: im Stadtführer starten, acht Stationen für 1480 und 1723.
+- Rundgang: im Stadtführer starten, acht Stationen für 1480 und 1723, sechs für 1916.
 - Stadtführer: Sprechblase antippen (Taste F) und eine Frage stellen. Er arbeitet ohne Internet und antwortet nur aus den hinterlegten Quellen.
 
 | | Handy | Computer |
